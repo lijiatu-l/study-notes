@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>简单焦点图轮播</title>
+    <style>
+        /* --- 以下为补充的 CSS 样式（书中省略的部分） --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+        }
+        .wrapper {
+            width: 600px;
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border-radius: 8px;
+        }
+        #focus ul {
+            list-style: none;
+            width: 100%;
+            height: 100%;
+        }
+        #focus img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 保证图片铺满且不变形 */
+            display: block;
+        }
+        /* 左右按钮样式 */
+        .preBtn, .nextBtn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 60px;
+            background-color: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            font-size: 24px;
+            text-align: center;
+            line-height: 60px;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.3s;
+        }
+        .preBtn:hover, .nextBtn:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        /* 伪元素制作左右箭头符号 */
+        .preBtn::after {
+            content: "<";
+        }
+        .nextBtn::after {
+            content: ">";
+        }
+        .preBtn {
+            left: 0;
+            border-radius: 0 5px 5px 0;
+        }
+        .nextBtn {
+            right: 0;
+            border-radius: 5px 0 0 5px;
+        }
+    </style>
+
+    <!-- --- 以下为书中定义的 JavaScript 代码 --- -->
+    <script type="text/javascript">
+        // 2. 定义数组
+        var picsArr = new Array();
+        // 这里使用网络占位图片，你可以替换为本地路径，如 "images/01.jpg"
+        picsArr[0] = "images/01.jpg";
+        picsArr[1] = "https://picsum.photos/id/20/600/400";
+        picsArr[2] = "https://picsum.photos/id/30/600/400";
+        picsArr[3] = "https://picsum.photos/id/40/600/400";
+        picsArr[4] = "https://picsum.photos/id/50/600/400";
+
+        var timer, index = 0; // timer 定时器变量，index 用于控制数组下标
+        window.onload = showPic; // 页面加载时初始调用图片向后轮换显示函数 showPic()
+
+        // 3. 定义向后轮播播放图片的函数
+        function showPic() {
+            document.getElementById("pic").src = picsArr[index];
+            if (index < (picsArr.length - 1)) {
+                index++;
+            } else {
+                index = (index + 1) % picsArr.length; // 通过模运算 index 值的取值范围为 0-4
+            }
+            clearTimeout(timer);
+            timer = setTimeout("showPic()", 2000); // 2秒切换一次
+        }
+
+        // 4. 定义向前轮播播放图片的函数 (注意：书中函数名为 showPrepic)
+        function showPrepic() {
+            if (index > 0) {
+                index--;
+            } else {
+                index = 4; // 书中写死为 4，更严谨的写法是 index = picsArr.length - 1;
+            }
+            document.getElementById("pic").src = picsArr[index];
+            // 注意：书本中这里没有先 clearTimeout，存在小瑕疵，建议加上
+            clearTimeout(timer); 
+            timer = setTimeout("showPrepic()", 2000);
+        }
+
+        // 5. 定义向前向后“按钮”效果函数
+        function showNext() {
+            clearTimeout(timer);
+            showPic();
+        }
+
+        function showPre() {
+            clearTimeout(timer);
+            showPrepic();
+        }
+    </script>
+</head>
+<body>
+    <!-- 1. 设计静态页面（对应书中 HTML 结构） -->
+    <div class="wrapper">
+        <div id="focus">
+            <ul>
+                <li>
+                    <a href=" " target="_blank">
+                        <!-- 默认图片地址，会被 JS 动态替换 -->
+                        < img src="" alt="轮播图" id="pic">
+                    </a >
+                    <div class="preBtn" onclick="showPre()"></div>
+                    <div class="nextBtn" onclick="showNext()"></div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

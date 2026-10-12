@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>实训3</title>
+
+    <style>
+      /* 1. 页面背景：浅灰蓝色，看着舒服 */
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background-color: #f0f2f5;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      /* 2. 计算器外壳：纯白 */
+      .calculator {
+        background-color: #ffffff;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        width: 320px;
+        border: 1px solid #e0e0e0;
+      }
+
+      /* 3. 显示屏 */
+      #txt {
+        width: 100%;
+        height: 75px;
+        background-color: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 12px;
+        color: #333333;
+        font-size: 32px;
+        text-align: right;
+        padding: 0 15px;
+        box-sizing: border-box;
+        margin-bottom: 20px;
+        outline: none;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      /* 4. 按钮网格布局 */
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+
+      /* 5. 通用按钮样式 */
+      .buttons button {
+        height: 60px;
+        border: 1px solid #dcdcdc;
+        border-radius: 12px;
+        font-size: 20px;
+        font-weight: 600;
+        cursor: pointer;
+        background-color: #ffffff;
+        color: #444444;
+        transition: all 0.15s ease;
+        box-shadow: 0 3px 5px rgba(0, 0, 0, 0.05);
+        user-select: none;
+      }
+
+      .buttons button:hover {
+        background-color: #f1f3f5;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      .buttons button:active {
+        transform: translateY(1px);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      }
+
+      /* 6. 运算符颜色 */
+      .buttons button.operator {
+        background-color: #e3f2fd;
+        color: #1976d2;
+        border-color: #bbdefb;
+      }
+      .buttons button.operator:hover {
+        background-color: #bbdefb;
+      }
+
+      /* 7. 底部 0 跨两列 */
+      .buttons button.zero {
+        grid-column: span 2;
+      }
+
+      /* 8. AC 键跨两列 */
+      .buttons button.ac {
+        grid-column: span 2;
+      }
+
+      /* 9. 等号键 */
+      .buttons button.equals {
+        grid-column: span 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <input type="text" id="txt" readonly value="0" />
+
+      <div class="buttons">
+        <button class="ac" onClick="Clear()">AC</button>
+        <button onClick="TNumber(this.innerText)">/</button>
+        <button class="operator" onClick="TNumber(this.innerText)">%</button>
+
+        <button onClick="TNumber(this.innerText)">7</button>
+        <button onClick="TNumber(this.innerText)">8</button>
+        <button onClick="TNumber(this.innerText)">9</button>
+        <button class="operator" onClick="TNumber(this.innerText)">+</button>
+
+        <button onClick="TNumber(this.innerText)">4</button>
+        <button onClick="TNumber(this.innerText)">5</button>
+        <button onClick="TNumber(this.innerText)">6</button>
+        <button class="operator" onClick="TNumber(this.innerText)">-</button>
+
+        <button onClick="TNumber(this.innerText)">1</button>
+        <button onClick="TNumber(this.innerText)">2</button>
+        <button onClick="TNumber(this.innerText)">3</button>
+        <button class="operator" onClick="TNumber(this.innerText)">*</button>
+
+        <button class="zero" onClick="TNumber(this.innerText)">0</button>
+        <button onClick="TNumber(this.innerText)">.</button>
+        <button class="equals" onClick="Calculator()">=</button>
+      </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+    <script type="text/javascript">
+      var text = document.getElementById("txt");
+      var numObj = "";
+      var Total = 0;
+
+      function TNumber(obj) {
+        if (text.value === "0" && !isNaN(obj)) {
+          numObj = obj;
+        } else {
+          numObj = numObj + obj;
+        }
+        text.value = numObj;
+      }
+
+      function Calculator() {
+        var str = text.value;
+        try {
+          Total = math.evaluate(text.value);
+
+          if (typeof Total === "number") {
+            Total = math.format(Total, { precision: 14 });
+          }
+
+          text.value = str + "=" + Total;
+          numObj = Total.toString();
+        } catch (error) {
+          text.value = "错误";
+          numObj = "";
+        }
+      }
+
+      function Clear() {
+        text.value = "0";
+        numObj = "";
+        Total = 0;
+      }
+
+      window.onload = function () {
+        Clear();
+      };
+    </script>
+  </body>
+</html>

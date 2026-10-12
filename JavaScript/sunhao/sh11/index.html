@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>京东秒杀</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background-color: #f4f4f4;
+        font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      }
+      .jingdong {
+        width: 190px;
+        height: 260px;
+        padding-top: 10px;
+        background-image: url(./京东.png);
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        overflow: hidden;
+      }
+      h2 {
+        margin: 31px 0 0;
+        font-size: 30px;
+      }
+      h2,
+      p {
+        color: #fff;
+        font-weight: 700;
+        text-align: center;
+      }
+      p {
+        margin: 80px 0 0;
+        font-size: 16px;
+      }
+      p strong {
+        font-size: 18px;
+      }
+      .time {
+        position: relative;
+        width: 130px;
+        height: 30px;
+        margin: 0 auto;
+      }
+      .time span {
+        position: relative;
+        display: inline-block;
+        width: 30px;
+        height: 30px;
+        line-height: 30px;
+        text-align: center;
+        background-color: #2f3430;
+        color: #fff;
+        margin: 0 5px;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 4px;
+      }
+      .time span:nth-child(-n + 2)::after {
+        content: ":";
+        display: inline-block;
+        position: absolute;
+        bottom: 0;
+        left: 27px;
+        width: 20px;
+        height: 30px;
+        color: #fff;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="jingdong">
+      <h2>京东秒杀</h2>
+      <p><strong id="clock">21:00</strong>点场距结束</p>
+      <div class="time">
+        <span id="shi">--</span>
+        <span id="fen">--</span>
+        <span id="miao">--</span>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var SESSIONS = [
+          { start: 6, end: 8, label: "8:00" },
+          { start: 8, end: 10, label: "10:00" },
+          { start: 10, end: 12, label: "12:00" },
+          { start: 12, end: 14, label: "14:00" },
+          { start: 14, end: 16, label: "16:00" },
+          { start: 16, end: 18, label: "18:00" },
+          { start: 18, end: 20, label: "20:00" },
+          { start: 20, end: 22, label: "22:00" },
+          { start: 22, end: 24, label: "0:00" }
+        ];
+
+        var elClock = document.getElementById("clock");
+        var elShi = document.getElementById("shi");
+        var elFen = document.getElementById("fen");
+        var elMiao = document.getElementById("miao");
+        var timer = null;
+
+        function pad(n) {
+          return n < 10 ? "0" + n : "" + n;
+        }
+
+        function countTime() {
+          var now = new Date();
+          var nowHour = now.getHours();
+
+          // 找出当前所处的秒杀场次
+          var session = null;
+          for (var i = 0; i < SESSIONS.length; i++) {
+            if (nowHour >= SESSIONS[i].start && nowHour < SESSIONS[i].end) {
+              session = SESSIONS[i];
+              break;
+            }
+          }
+
+          // 确定结束时间（22 点后持续到次日 0 点）
+          var end = new Date(now.getTime());
+          end.setMinutes(0, 0, 0);
+
+          if (!session) {
+            // 0:00 - 5:59 没有秒杀场次
+            elClock.innerHTML = "暂时没有秒杀";
+            elShi.innerHTML = "--";
+            elFen.innerHTML = "--";
+            elMiao.innerHTML = "--";
+            timer = setTimeout(countTime, 1000);
+            return;
+          }
+
+          elClock.innerHTML = session.label;
+          end.setHours(session.end);
+
+          // 计算剩余时间差（毫秒）
+          var lag = end.getTime() - now.getTime();
+          if (lag < 0) {
+            lag = 0;
+          }
+
+          var totalSeconds = Math.floor(lag / 1000);
+          var hour = Math.floor(totalSeconds / 3600);
+          var minute = Math.floor((totalSeconds % 3600) / 60);
+          var second = totalSeconds % 60;
+
+          elShi.innerHTML = pad(hour);
+          elFen.innerHTML = pad(minute);
+          elMiao.innerHTML = pad(second);
+
+          timer = setTimeout(countTime, 1000);
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", countTime);
+        } else {
+          countTime();
+        }
+
+        // 页面隐藏时暂停，回来时立刻刷新，避免后台标签页堆积定时器
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) {
+            clearTimeout(timer);
+            timer = null;
+          } else if (!timer) {
+            countTime();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

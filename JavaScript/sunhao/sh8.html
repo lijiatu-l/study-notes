@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>猜数字游戏</title>
+  </head>
+  <body>
+    <script type="text/javascript">
+      var num = Math.floor(Math.random() * 100 + 1);
+      var go_on = true;
+
+      do {
+        var input = prompt("下面进行猜数游戏\n请输入1~100的整数：", "");
+
+        if (input === null) {
+          alert("游戏结束，谢谢参与！");
+          break;
+        }
+
+        var guess = Number(input);
+
+        if (!Number.isInteger(guess) || guess < 1 || guess > 100) {
+          alert("请输入1~100之间的整数！");
+          go_on = confirm("是否继续游戏？");
+          if (!go_on) {
+            break;
+          }
+          continue;
+        }
+
+        if (guess > num) {
+          alert("^_^，你猜的数字大了");
+          go_on = confirm("是否继续游戏？");
+        } else if (guess < num) {
+          alert("^_^，你猜的数字小了");
+          go_on = confirm("是否继续游戏？");
+        } else {
+          alert("恭喜你，猜对了，幸运数字是：" + num);
+          go_on = false;
+          break;
+        }
+      } while (go_on);
+
+      alert("谢谢参与游戏！");
+    </script>
+  </body>
+</html>

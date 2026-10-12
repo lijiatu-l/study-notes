@@ -1,0 +1,908 @@
+/* ==========================================================================
+   仿京东首页样式表
+   说明：纯手写 CSS，不依赖任何框架与外部资源
+   主色：#e1251b（京东红）
+   ========================================================================== */
+
+/* ---------- 基础重置 ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: #666;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #e1251b;
+}
+
+img {
+  border: 0;
+  vertical-align: middle;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Heiti SC", Arial, sans-serif;
+  font-size: 12px;
+  color: #666;
+  background-color: #f4f4f4;
+}
+
+/* 版心：京东首页内容宽度 1190px */
+.w {
+  width: 1190px;
+  margin: 0 auto;
+}
+
+.fl {
+  float: left;
+}
+
+.fr {
+  float: right;
+}
+
+.hide {
+  display: none !important;
+}
+
+.style-red {
+  color: #e1251b !important;
+}
+
+/* 清除浮动 */
+.shortcut .w::after,
+.header::after,
+.fs::after,
+.floor-hd::after,
+.footer-service::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* ==========================================================================
+   1. 顶部导航条
+   ========================================================================== */
+.shortcut {
+  height: 30px;
+  line-height: 30px;
+  background-color: #e3e4e5;
+  border-bottom: 1px solid #ddd;
+  color: #999;
+}
+
+.shortcut li {
+  float: left;
+  padding: 0 10px;
+}
+
+.shortcut .spacer {
+  padding: 0;
+  color: #ccc;
+}
+
+.shortcut .location {
+  padding-left: 0;
+  color: #999;
+}
+
+.shortcut .location span {
+  color: #666;
+}
+
+.shortcut .arrow {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-top: 4px solid #999;
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
+  vertical-align: middle;
+}
+
+.icon-loc {
+  display: inline-block;
+  width: 10px;
+  height: 12px;
+  margin-right: 4px;
+  background-color: #e1251b;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg) scale(0.7);
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   2. 头部搜索区
+   ========================================================================== */
+.header {
+  position: relative;
+  height: 140px;
+  background-color: #fff;
+}
+
+.logo {
+  float: left;
+  width: 190px;
+  height: 120px;
+  margin-top: 10px;
+}
+
+.logo a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-size: 0;
+  color: transparent;
+  background: linear-gradient(135deg, #e1251b 0%, #c81623 100%);
+  border-radius: 8px;
+  position: relative;
+}
+
+/* 用 CSS 画出 "京东" 字样 */
+.logo a::after {
+  content: "京东";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 4px;
+}
+
+.search {
+  float: left;
+  margin: 25px 0 0 60px;
+}
+
+.search-form {
+  width: 550px;
+  height: 36px;
+  border: 2px solid #e1251b;
+  background-color: #fff;
+}
+
+.search-form input {
+  float: left;
+  width: 470px;
+  height: 32px;
+  padding-left: 10px;
+  border: 0;
+  outline: none;
+  font-size: 14px;
+  color: #333;
+}
+
+.search-form button {
+  float: right;
+  width: 74px;
+  height: 32px;
+  border: 0;
+  background-color: #e1251b;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.search-form button:hover {
+  background-color: #c81623;
+}
+
+.icon-search {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  position: relative;
+  vertical-align: -2px;
+}
+
+.icon-search::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  width: 6px;
+  height: 2px;
+  background-color: #fff;
+  transform: rotate(45deg);
+}
+
+.search-hot {
+  margin-top: 8px;
+}
+
+.search-hot a {
+  margin-right: 12px;
+  color: #999;
+}
+
+.shop-cart {
+  float: right;
+  position: relative;
+  width: 130px;
+  height: 36px;
+  margin-top: 25px;
+  border: 1px solid #eee;
+  background-color: #fff;
+  line-height: 34px;
+  text-align: center;
+  color: #e1251b;
+}
+
+.shop-cart:hover {
+  border-color: #e1251b;
+}
+
+.shop-cart a {
+  color: #e1251b;
+}
+
+.icon-cart {
+  display: inline-block;
+  width: 12px;
+  height: 10px;
+  margin-right: 4px;
+  border: 1px solid #e1251b;
+  border-top: 0;
+  position: relative;
+  vertical-align: -1px;
+}
+
+.icon-cart::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 3px;
+  width: 5px;
+  height: 4px;
+  border: 1px solid #e1251b;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+
+.shop-cart .count {
+  position: absolute;
+  top: -6px;
+  right: 6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  background-color: #e1251b;
+  color: #fff;
+  font-size: 12px;
+  line-height: 16px;
+  font-style: normal;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   3. 主体三栏
+   ========================================================================== */
+.main {
+  margin-top: 10px;
+}
+
+.fs {
+  height: 480px;
+}
+
+/* --- 左侧分类菜单 --- */
+.fs-menu {
+  float: left;
+  width: 190px;
+  height: 480px;
+  padding: 10px 0;
+  background-color: #fefefe;
+  border: 1px solid #eee;
+  overflow: hidden;
+}
+
+.fs-menu li {
+  height: 31px;
+  padding: 0 12px;
+  line-height: 31px;
+  font-size: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.fs-menu li:hover {
+  background-color: #d9d9d9;
+}
+
+.fs-menu li a {
+  color: #333;
+  font-size: 13px;
+}
+
+.fs-menu li a:hover {
+  color: #e1251b;
+}
+
+.fs-menu li span {
+  float: right;
+  color: #ccc;
+}
+
+/* --- 中间轮播图 --- */
+.fs-slider {
+  position: relative;
+  float: left;
+  width: 590px;
+  height: 480px;
+  margin-left: 10px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.slider-list {
+  width: 100%;
+  height: 100%;
+}
+
+.slider-list li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.slider-list li.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* 轮播背景：纯 CSS 渐变，不依赖图片 */
+.slide-1 {
+  background: linear-gradient(135deg, #e1251b 0%, #ff6a3d 55%, #ffb199 100%);
+}
+.slide-2 {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 55%, #6dd5ed 100%);
+}
+.slide-3 {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+.slide-4 {
+  background: linear-gradient(135deg, #4b2a86 0%, #a044ff 55%, #ff8fd8 100%);
+}
+
+.slide-inner {
+  position: absolute;
+  top: 50%;
+  left: 60px;
+  transform: translateY(-50%);
+  color: #fff;
+}
+
+.slide-title {
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.slide-sub {
+  margin-top: 14px;
+  font-size: 20px;
+  opacity: 0.92;
+  letter-spacing: 2px;
+}
+
+.slider-indicator {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 5;
+  transform: translateX(-50%);
+}
+
+.slider-indicator li {
+  float: left;
+  width: 10px;
+  height: 10px;
+  margin: 0 5px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+}
+
+.slider-indicator li.active {
+  background-color: #fff;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  width: 30px;
+  height: 60px;
+  margin-top: -30px;
+  background-color: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  font-size: 22px;
+  line-height: 60px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.fs-slider:hover .slider-arrow {
+  opacity: 1;
+}
+
+.slider-arrow:hover {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #fff;
+}
+
+.slider-prev {
+  left: 0;
+}
+
+.slider-next {
+  right: 0;
+}
+
+/* --- 右侧用户区 --- */
+.fs-col3 {
+  float: right;
+  width: 190px;
+  height: 480px;
+  background-color: #fff;
+  border: 1px solid #eee;
+}
+
+.user {
+  height: 100px;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.user-info {
+  overflow: hidden;
+}
+
+.user-avatar {
+  float: left;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e1251b, #ffb199);
+}
+
+.user-name {
+  float: left;
+  width: 120px;
+  margin: 6px 0 0 8px;
+  color: #333;
+  line-height: 16px;
+}
+
+.user-links {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.user-links a {
+  display: inline-block;
+  margin: 0 4px;
+  padding: 0 6px;
+  height: 20px;
+  line-height: 20px;
+  border-radius: 10px;
+  background-color: #ffe4e1;
+  color: #e1251b;
+}
+
+.user-links a:hover {
+  background-color: #e1251b;
+  color: #fff;
+}
+
+/* ==========================================================================
+   4. 右侧栏秒杀卡片（原 sh11.html 组件，放在中间轮播图的右边）
+   ========================================================================== */
+.fs-col3 .jingdong {
+  position: relative;
+  width: 190px;
+  height: 260px;
+  margin: 30px auto 0;
+  padding-top: 10px;
+  /* 原 sh11.html 背景图，路径相对本 CSS 文件（css/ 目录）上一级 */
+  background-image: url(../京东.png);
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 190px 260px;
+  overflow: hidden;
+}
+
+.fs-col3 .jingdong h2 {
+  margin-top: 31px;
+  font-size: 30px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+}
+
+.fs-col3 .jingdong p {
+  margin-top: 80px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+}
+
+.fs-col3 .jingdong p strong {
+  font-size: 18px;
+  color: #fff;
+}
+
+.fs-col3 .jingdong .time {
+  position: relative;
+  width: 130px;
+  height: 30px;
+  margin: 0 auto;
+}
+
+.fs-col3 .jingdong .time span {
+  position: relative;
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  margin: 0 5px;
+  background-color: #2f3430;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 30px;
+  text-align: center;
+}
+
+.fs-col3 .jingdong .time span:nth-child(-n + 2)::after {
+  content: ":";
+  position: absolute;
+  bottom: 0;
+  left: 27px;
+  width: 20px;
+  height: 30px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   5. 商品楼层通用
+   ========================================================================== */
+.floor {
+  margin-top: 20px;
+}
+
+.floor-alt {
+  background-color: #fff;
+  padding: 1px 0 20px;
+}
+
+.floor-hd {
+  height: 46px;
+  border-bottom: 2px solid #e1251b;
+}
+
+.floor-title {
+  float: left;
+  font-size: 24px;
+  font-weight: 400;
+  color: #333;
+  line-height: 40px;
+}
+
+.floor-tab {
+  float: right;
+  padding-top: 10px;
+}
+
+.floor-tab li {
+  float: left;
+  margin-left: 20px;
+  padding: 4px 6px;
+  color: #666;
+  cursor: pointer;
+}
+
+.floor-tab li:hover,
+.floor-tab li.active {
+  color: #e1251b;
+  border-bottom: 2px solid #e1251b;
+}
+
+.floor-bd {
+  overflow: hidden;
+  padding-top: 10px;
+}
+
+.floor-banner {
+  float: left;
+  display: block;
+  width: 230px;
+  height: 440px;
+  padding: 40px 20px;
+  border-radius: 6px;
+  color: #fff;
+  overflow: hidden;
+}
+
+.fb-1 {
+  background: linear-gradient(160deg, #e1251b, #ff8a5c);
+}
+.fb-2 {
+  background: linear-gradient(160deg, #1e3c72, #4facfe);
+}
+.fb-3 {
+  background: linear-gradient(160deg, #11998e, #38ef7d);
+}
+
+.fb-big {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+}
+
+.fb-small {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #fff;
+  opacity: 0.9;
+}
+
+.floor-goods {
+  float: left;
+  width: 960px;
+  overflow: hidden;
+}
+
+.goods {
+  float: left;
+  width: 160px;
+  height: 220px;
+  padding: 10px;
+  margin: 0 0 0 0;
+  background-color: #fff;
+  border-right: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  text-align: center;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.goods:hover {
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.g-name {
+  height: 36px;
+  margin-top: 10px;
+  color: #333;
+  font-size: 13px;
+  line-height: 18px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.g-price {
+  margin-top: 6px;
+  color: #e1251b;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* ---------- 纯 CSS 占位商品图（不依赖任何图片资源） ---------- */
+.ph {
+  width: 140px;
+  height: 140px;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ph::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 54px;
+  height: 54px;
+  transform: translate(-50%, -50%);
+  border: 3px solid rgba(255, 255, 255, 0.75);
+  border-radius: 8px;
+}
+
+.ph-1 { background: linear-gradient(135deg, #ff9a9e, #fecfef); }
+.ph-2 { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
+.ph-3 { background: linear-gradient(135deg, #84fab0, #8fd3f4); }
+.ph-4 { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+.ph-5 { background: linear-gradient(135deg, #d4fc79, #96e6a1); }
+.ph-6 { background: linear-gradient(135deg, #cfd9df, #e2ebf0); }
+
+/* ==========================================================================
+   6. 页脚
+   ========================================================================== */
+.footer {
+  margin-top: 30px;
+  padding-top: 30px;
+  background-color: #eaeaea;
+}
+
+.footer-service {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.footer-service li {
+  float: left;
+  width: 25%;
+  overflow: hidden;
+  padding-left: 40px;
+}
+
+.footer-service li > div {
+  float: left;
+  margin-left: 12px;
+}
+
+.footer-service h5 {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.footer-service p {
+  color: #999;
+}
+
+.icon-serv-lg {
+  float: left;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e1251b, #ffb199);
+}
+
+.footer-links {
+  overflow: hidden;
+  padding: 24px 0;
+}
+
+.footer-links li {
+  float: left;
+  width: 20%;
+  padding-left: 40px;
+}
+
+.footer-links h5 {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #333;
+}
+
+.footer-links a {
+  display: block;
+  height: 22px;
+  color: #666;
+}
+
+.footer-copyright {
+  padding: 16px 0 30px;
+  border-top: 1px solid #ddd;
+  color: #999;
+  line-height: 22px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   7. 返回顶部
+   ========================================================================== */
+.back-top {
+  position: fixed;
+  right: 30px;
+  bottom: 60px;
+  z-index: 100;
+  width: 44px;
+  height: 44px;
+  background-color: #fff;
+  border: 1px solid #eee;
+  color: #999;
+  font-size: 20px;
+  line-height: 44px;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.back-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-top:hover {
+  background-color: #e1251b;
+  border-color: #e1251b;
+  color: #fff;
+}
+
+/* ==========================================================================
+   8. 响应式：窄屏降级
+   ========================================================================== */
+@media screen and (max-width: 1210px) {
+  .w {
+    width: 100%;
+    padding: 0 10px;
+  }
+  .fs-slider {
+    width: 480px;
+  }
+  .floor-goods {
+    width: auto;
+    float: none;
+  }
+  .floor-banner {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .w {
+    width: 100%;
+  }
+  .fs-menu,
+  .fs-col3 {
+    display: none;
+  }
+  .fs-slider {
+    float: none;
+    width: 100%;
+    margin-left: 0;
+  }
+  .search {
+    margin-left: 20px;
+  }
+  .search-form {
+    width: 320px;
+  }
+  .search-form input {
+    width: 240px;
+  }
+  .shop-cart {
+    display: none;
+  }
+  .goods {
+    width: 50%;
+  }
+  .floor-goods .goods:nth-child(n + 7) {
+    display: none;
+  }
+}

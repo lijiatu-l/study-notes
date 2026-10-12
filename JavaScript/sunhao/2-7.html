@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Square Calculator</title>
+</head>
+<body>
+    <button id="btn" type="button">计算平方</button>
+
+    <script type="text/javascript">
+        window.onload = function () {
+            document.getElementById("btn").onclick = function () {
+                var count = Number(prompt("请输入计算的数："));
+
+                if (isNaN(count)) {
+                    alert("请输入有效数字！");
+                    return;
+                }
+
+                alert(count + "的平方值是：" + (count * count));
+            };
+        };
+    </script>
+</body>
+</html>
