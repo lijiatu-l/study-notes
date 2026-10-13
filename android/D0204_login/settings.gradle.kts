@@ -13,6 +13,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "D0203_login"
+rootProject.name = "D0204_login"
 include(":app")
  

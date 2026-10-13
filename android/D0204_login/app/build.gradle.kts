@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.d0203_login"
+    namespace = "com.example.d0204_login"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.d0203_login"
+        applicationId = "com.example.d0204_login"
         minSdk = 34
         targetSdk = 34
         versionCode = 1
