@@ -57,7 +57,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 tvSecond.setTextColor(Color.parseColor("#333333"));
-                tvSecond.setTextSize(16);
+                tvSecond.setTextSize(1);
             }
         });
     }
