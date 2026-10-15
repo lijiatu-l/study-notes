@@ -1,125 +1,104 @@
-<!doctype html>
-<html>
-  <head>
-    <meta charset="UTF-8" />
-    <title>焦点图轮播</title>
-    <link rel="icon" href="favicon.ico" />
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-      }
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>sh13</title>
+</head>
+<body>
+<script>
+// ===================== 1. 字面量创建对象 =====================
+//创建对象
+var obj = {};
+var student = {
+    uname: 'web2021',
+    age: 20,
+    sex: '男',
+    play: function() {
+        console.log('打篮球');
+    }
+}
 
-      body {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-      }
+//调用对象
+console.log("=====字面量对象student=====");
+console.log(student.uname);      //对象名.属性名
+console.log(student['uname']);   //对象名['属性名']
+student.play();                  //对象名.方法名()
 
-      .wrapper {
-        position: relative;
-        display: inline-block;
-      }
+//成员名带特殊字符的示例
+var obj2 = {
+    'department-class': 'Software technology-class1'
+}
+console.log(obj2['department-class']); 
 
-      #focus ul {
-        list-style: none;
-      }
-      #focus a {
-        display: block;
-      }
+// 动态给对象添加属性和方法
+var obj3 = {};
+obj3.department = "Software technology";
+obj3.grade = 2;
+obj3.class = "21前端开发1班";
+obj3.uname = "张三";
+obj3.introduce = function () {
+    console.log("我是" + this.uname + ",来自" + this.department);
+};
+obj3.introduce();
 
-      #focus img {
-        display: block;
-        width: 1500px;
-        height: auto;
-      }
 
-      .preBtn,
-      .nextBtn {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        background-image: url("images/spirte.png");
-        background-repeat: no-repeat;
-        background-size: 200% 100%;
-        background-color: rgba(0, 0, 0, 0.35);
-        border: 2px solid rgba(255, 255, 255, 0.8);
-        cursor: pointer;
-        user-select: none;
-        transition: all 0.3s ease;
-      }
-      .preBtn {
-        left: 10px;
-        background-position: left center;
-      }
-      .nextBtn {
-        right: 10px;
-        background-position: right center;
-      }
-    </style>
+// ===================== 2. new Object 创建对象 =====================
+console.log("\n=====new Object创建student=====");
+var student2 = new Object();
+student2.uname = 'web2021';
+student2.sex = '男';
+student2.age = 20;
+student2.play = function() {
+    console.log('打篮球');
+}
 
-    <script>
-      var picsArr = [
-        "images/01.jpg",
-        "images/02.jpg",
-        "images/03.jpg",
-        "images/04.jpg",
-        "images/05.jpg",
-      ];
-      var timer = null;
-      var index = 0;
+//调用对象
+console.log(student2.uname);    
+console.log(student2['sex']);  
+student2.play();               
 
-      window.onload = function () {
-        showPic();
-        autoPlay();
-      };
 
-      function showPic() {
-        document.getElementById("pic").src = picsArr[index];
-      }
+// ===================== 3. 构造函数创建对象 =====================
+console.log("\n=====构造函数King实例=====");
+//1.构造函数
+function King(uname, age, sex) {
+    this.name = uname;
+    this.age = age;
+    this.sex = sex;
+    this.rank = function(play) {
+        console.log(play);
+    }
+}
 
-      function nextPic() {
-        index = (index + 1) % picsArr.length;
-        showPic();
-      }
+//2.对象（实例）
+var lx = new King('冷心', 20, '男');
+console.log(lx.name);
+console.log(lx.age);
+console.log(lx.sex);
+lx.rank('倔强青铜');
 
-      function prePic() {
-        index = (index - 1 + picsArr.length) % picsArr.length;
-        showPic();
-      }
+var gj = new King('古酒', 18, '女');
+console.log(gj['name']);
+console.log(gj['age']);
+console.log(gj['sex']);
+gj.rank('秩序白银');
 
-      function autoPlay() {
-        clearInterval(timer);
-        timer = setInterval(nextPic, 2000);
-      }
 
-      function showNext() {
-        nextPic();
-        autoPlay();
-      }
-      function showPre() {
-        prePic();
-        autoPlay();
-      }
-    </script>
-  </head>
-  <body>
-    <div class="wrapper">
-      <div id="focus">
-        <ul>
-          <li>
-            <a href="#" target="_blank">
-              <img src="" alt="" id="pic" />
-            </a>
-            <div class="preBtn" onclick="showPre()"></div>
-            <div class="nextBtn" onclick="showNext()"></div>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </body>
+// ===================== for...in 遍历对象 =====================
+console.log("\n=====for in遍历obj=====");
+var obj4 = {};
+obj4.department = "Software technology";
+obj4.grade = 2;
+obj4.class = "21前端开发1班";
+obj4.uname = "张三";
+obj4.introduce = function () {
+    console.log("我是" + this.uname + ",来自" + this.department);
+};
+
+for(var key in obj4) {
+    //key 获取属性名，obj[key] 获取属性值
+    console.log("属性名：" + key + "，属性值：" + obj4[key]);
+}
+</script>
+</body>
 </html>
