@@ -13,8 +13,9 @@ public class PropertySourceController {
     private String name;
     @Value("${age}")
     private Integer age;
+
     @GetMapping("/propertyTest")
-    public String property(){
-        return "name="+name+",age="+age;
+    public String property() {
+        return "name=" + name + ",age=" + age;
     }
 }
