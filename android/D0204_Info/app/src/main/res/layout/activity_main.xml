@@ -6,9 +6,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp">
-   
 
-    <!-- 步骤2：添加头像布局 -->
     <ImageView
         android:layout_width="72dp"
         android:layout_height="72dp"
@@ -17,7 +15,6 @@
         android:layout_marginBottom="24dp"
         android:src="@mipmap/ic_launcher_round" /> <!-- 如果报错，请替换或删除此行 -->
 
-    <!-- 步骤3：添加姓名和手机号的布局 -->
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -53,7 +50,6 @@
             android:inputType="phone" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- 步骤4：添加用户性别 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -93,7 +89,6 @@
         </RadioGroup>
     </LinearLayout>
 
-    <!-- 步骤5：添加用户喜欢的专业课列表 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -137,7 +132,6 @@
             android:textSize="18sp" />
     </LinearLayout>
 
-    <!-- 注意：图片3中步骤6代码里提到 btnConfirm 按钮，但布局图中未给出。为了代码能运行，我这里补充一个按钮 -->
     <Button
         android:id="@+id/btn_confirm"
         android:layout_width="match_parent"
