@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="30dp">
+
+        <!-- 顶部紫色标题栏 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="#5E35B1"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:text="D0304_ExplicitIntent_Exercise1"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <!-- 国画大图（确保你有 img_ya 这张图） -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ya" />
+
+        <!-- 中间大字 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="20dp"
+            android:text="雅"
+            android:textColor="#555555"
+            android:textSize="40sp"
+            android:textStyle="bold" />
+
+        <!-- 底部详细文字 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:lineSpacingExtra="6dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:text="雅是周王朝统治地区的音乐，即所谓正声雅乐。《雅》诗是宫廷宴享或朝会时的乐歌，按音乐的不同又分为《大雅》31篇，《小雅》74篇，共105篇。除《小雅》中有少量民歌外，大部分是贵族文人的作品。"
+            android:textColor="#444444"
+            android:textSize="16sp" />
+        <Button
+            android:id="@+id/btn_back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:text="返回主页面" />
+
+
+    </LinearLayout>
+</ScrollView>

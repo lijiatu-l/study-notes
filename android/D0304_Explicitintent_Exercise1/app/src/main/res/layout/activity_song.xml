@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="30dp">
+
+        <!-- 顶部紫色标题栏 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="#5E35B1"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:text="D0304_ExplicitIntent_Exercise1"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <!-- 国画大图（确保你有 img_song 这张图） -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/song" />
+
+        <!-- 中间大字 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="20dp"
+            android:text="颂"
+            android:textColor="#555555"
+            android:textSize="40sp"
+            android:textStyle="bold" />
+
+
+        <!-- 底部详细文字 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:lineSpacingExtra="6dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:text="颂是宗庙祭祀的舞曲歌辞，内容多是歌颂祖先的功业的。《颂》诗又分为《周颂》31篇，《鲁颂》4篇，《商颂》5篇，共40篇。全部是贵族文人的作品。从时间上看，《周颂》和《大雅》的大部分产生在西周初期；《大雅》的小部分和《小雅》的大部分产生在西周后期至东迁时；《国风》的大部分和《鲁颂》、《商颂》产生于春秋时期。"
+            android:textColor="#444444"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/btn_back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:text="返回主页面" />
+    </LinearLayout>
+</ScrollView>

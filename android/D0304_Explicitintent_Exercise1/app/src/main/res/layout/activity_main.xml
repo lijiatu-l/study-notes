@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 1. 全屏背景图 (放在最底层) -->
+    <ImageView
+        android:id="@+id/bg_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 2. 内容区域 (加一点透明度和边距，防止文字贴边) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="30dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- 标题：诗经 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="诗经"
+            android:textColor="#4A3B32"
+            android:textSize="36sp"
+            android:textStyle="bold" />
+
+        <!-- 中间介绍文字 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:lineSpacingExtra="8dp"
+            android:text="《诗经》是我国第一部诗歌总集。它收录了自西周初年至春秋中叶500多年间的诗歌，共计305篇。\n\n《诗经》中的诗篇大多数来自民间，通过收集这些诗歌来教育贵族子弟，有些还用于宫廷中的宴饮娱乐，但根本目的是为了“观风俗，知得失，自考正”，巩固自己的统治。"
+            android:textColor="#4A3B32"
+            android:textSize="16sp" />
+
+        <!-- 《风》 -->
+        <TextView
+            android:id="@+id/tv_feng"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="40dp"
+            android:onClick="jumpToFeng"
+            android:padding="10dp"
+            android:text="《风》"
+            android:textColor="#4CAF50"
+            android:textSize="24sp" />
+
+        <!-- 《雅》 -->
+        <TextView
+            android:id="@+id/tv_ya"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:onClick="jumpToYa"
+            android:padding="10dp"
+            android:text="《雅》"
+            android:textColor="#E91E63"
+            android:textSize="24sp" />
+
+        <!-- 《颂》 -->
+        <TextView
+            android:id="@+id/tv_song"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:onClick="jumpToSong"
+            android:padding="10dp"
+            android:text="《颂》"
+            android:textColor="#3F51B5"
+            android:textSize="24sp" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,5 +1,5 @@
 package com.example.info;
-import androidx.appcompat.app.AppCompatActivity;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -9,6 +9,9 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.RadioGroup;
 import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
 import com.google.android.material.snackbar.Snackbar;
 
 public class MainActivity extends AppCompatActivity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener {
@@ -42,6 +45,17 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         cbAndroid.setOnCheckedChangeListener(this);
         cbEnglish.setOnCheckedChangeListener(this);
         cbMath.setOnCheckedChangeListener(this);
+
+        rgSex.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
+                if (checkedId == R.id.rb_male) {
+                    Snackbar.make(mainLayout, "男", Snackbar.LENGTH_LONG).show();
+                } else if (checkedId == R.id.rb_female) {
+                    Snackbar.make(mainLayout, "女", Snackbar.LENGTH_LONG).show();
+                }
+            }
+        });
 
         if (btnConfirm != null) {
             btnConfirm.setOnClickListener(this);

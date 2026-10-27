@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/btn_center"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:text="中" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/btn_left"
+        android:layout_centerVertical="true"
+        android:layout_toLeftOf="@+id/btn_center"
+        android:text="左" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/btn_right"
+        android:layout_centerVertical="true"
+        android:layout_toRightOf="@+id/btn_center"
+        android:text="右" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/btn_above"
+        android:layout_above="@+id/btn_center"
+        android:layout_centerHorizontal="true"
+        android:text="上" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/btn_down"
+        android:layout_below="@+id/btn_center"
+        android:layout_centerHorizontal="true"
+        android:text="下" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/btn_above_left"
+        android:layout_above="@+id/btn_center"
+        android:layout_toLeftOf="@id/btn_center"
+        android:text="左上" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/btn_below_right"
+        android:layout_below="@+id/btn_center"
+        android:layout_toRightOf="@id/btn_center"
+        android:text="右下" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/btn_above_right"
+        android:layout_above="@+id/btn_center"
+        android:layout_toRightOf="@id/btn_center"
+        android:text="右上" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/btn_below_left"
+        android:layout_below="@+id/btn_center"
+        android:layout_toLeftOf="@id/btn_center"
+        android:text="左下" />
+
+</RelativeLayout>

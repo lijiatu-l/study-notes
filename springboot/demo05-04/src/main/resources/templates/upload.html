@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>文件上传页面</title>
+    <form th:action="@{/upload}" method="post" enctype="multipart/form-data">
+        选择单个文件<input type="file" name="file"><br><br>
+        选择多个文件<input type="file" name="files" multiple><br>
+        <input type="submit">上传</input>
+    </form>
+</head>
+<body>
+
+</body>
+</html>
