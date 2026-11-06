@@ -10,4 +10,5 @@ public interface Queue {
     public Object dequeue()throws QueueEmptyException;
     //取队首元素
     public Object peek()throws QueueEmptyException;
-}5
+
+}
