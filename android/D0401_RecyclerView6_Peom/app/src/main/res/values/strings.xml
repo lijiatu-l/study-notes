@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">D0401_RecyclerView6_Peom</string>
+    <string-array name="poem_names">
+        <item>《魏风.硕鼠》</item>
+        <item>《魏风.伐檀》</item>
+        <item>《鄘风.相鼠》</item>
+        <item>《邶风.式微》</item>
+        <item>《秦风.无衣》</item>
+        <item>《周南.关雎》</item>
+    </string-array>
+</resources>
