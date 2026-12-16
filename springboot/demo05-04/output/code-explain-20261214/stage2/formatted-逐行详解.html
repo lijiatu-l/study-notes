@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="docx-page-size" content="A4">
+<title>任务4 代码逐行详解（代码注释版）</title>
+<style>
+:root {
+  --typography-fontFamily-heading: "Microsoft YaHei", "微软雅黑", sans-serif;
+  --typography-fontFamily-body: "SimSun", "宋体", serif;
+  --typography-fontFamily-mono: "Consolas", "Courier New", monospace;
+  --typography-fontSize-h1: 20pt;
+  --typography-fontSize-h2: 15pt;
+  --typography-fontSize-body: 12pt;
+  --typography-fontSize-small: 10.5pt;
+  --typography-lineHeight-body: 1.5;
+  --typography-lineHeight-heading: 1.35;
+  --typography-fontWeight-bold: 700;
+  --color-primary: #1565C0;
+  --color-text: #212121;
+  --color-border: #E0E0E0;
+  --color-code-bg: #F7F8FA;
+  --fs-h1: var(--typography-fontSize-h1);
+  --fs-h2: var(--typography-fontSize-h2);
+  --fs-body: var(--typography-fontSize-body);
+  --fs-small: var(--typography-fontSize-small);
+  --ff-heading: var(--typography-fontFamily-heading);
+  --ff-body: var(--typography-fontFamily-body);
+  --ff-mono: var(--typography-fontFamily-mono);
+  --fw-bold: var(--typography-fontWeight-bold);
+  --page-content-width: var(--layout-contentWidth, 15.6cm);
+}
+@page { @bottom-center { content: counter(page); } }
+body { max-width: var(--page-content-width); margin-left: auto; margin-right: auto;
+       font-family: var(--ff-body); font-size: var(--fs-body); color: var(--color-text); }
+h1 { font-family: var(--ff-heading); font-size: var(--fs-h1); color: var(--color-primary);
+     font-weight: var(--fw-bold); text-align: center; margin-bottom: 1.5em; }
+h2 { font-family: var(--ff-heading); font-size: var(--fs-h2); color: var(--color-primary);
+     font-weight: var(--fw-bold); margin-top: 1.8em; margin-bottom: 0.6em; }
+pre.codeblock { font-family: var(--ff-mono); font-size: var(--fs-small);
+       background: var(--color-code-bg); border: 1px solid var(--color-border);
+       padding: 10px; margin: 0.4em 0 1em 0; line-height: var(--typography-lineHeight-body);
+       white-space: pre-wrap; word-break: break-word; }
+code { font-family: var(--ff-mono); font-size: var(--fs-small); color: var(--color-text); }
+</style>
+</head>
+<body>
+<section role="body" data-page-restart="1">
+<h1>任务 4　代码逐行详解（代码注释版）</h1>
+<h2>Demo0504Application.java</h2>
+<pre class="codeblock"><code>// 声明包名：把本项目的代码归到 com.example.demo0504 这个包下
+package com.example.demo0504;
+
+// 导入 SpringApplication：Spring Boot 的启动核心类
+import org.springframework.boot.SpringApplication;
+// 导入 @SpringBootApplication：主程序标记注解
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+// @SpringBootApplication：告诉 Spring 这是主程序，会自动扫描本包及子包下的组件
+@SpringBootApplication
+// 定义主类，类名必须和文件名一致
+public class Demo0504Application {
+
+    // main 方法：Java 程序运行的起点
+    public static void main(String[] args) {
+        // 真正启动程序：启动内置 Tomcat 服务器、加载所有组件
+        SpringApplication.run(Demo0504Application.class, args);
+    }
+}</code></pre>
+<h2>application.properties</h2>
+<pre class="codeblock"><code># 注释：以 # 开头，程序不执行，只给人看
+# filePath：定义上传目录，文件最终存到这个磁盘文件夹，放在项目外面，重新部署不会丢
+filePath = E:/springboot_save_file/
+# 限制单个上传文件最大 20MB，超过会报错
+spring.servlet.multipart.max-file-size = 20MB
+# 限制一次请求的文件总大小 100MB，多文件上传时是所有文件相加
+spring.servlet.multipart.max-request-size = 100MB</code></pre>
+<h2>FileController.java</h2>
+<pre class="codeblock"><code>// 声明包名：本类放在 controller 包下，主程序会自动扫描这个包
+package com.example.demo0504.controller;
+
+// 导入 Hutool 的工具类，下载时用它把文件写进响应，一行搞定
+import cn.hutool.extra.servlet.JakartaServletUtil;
+// 导入 @Value 注解，用来读取配置文件里的值
+import org.springframework.beans.factory.annotation.Value;
+// 导入 @Controller 注解，把本类标记为控制器
+import org.springframework.stereotype.Controller;
+// 导入 Model，用来往页面传数据（比如文件列表）
+import org.springframework.ui.Model;
+// 导入 Web 相关注解，星号表示这一包下全部导入，省得一个个写
+import org.springframework.web.bind.annotation.*;
+// 导入 MultipartFile，它代表一个上传上来的文件
+import org.springframework.web.multipart.MultipartFile;
+
+// 导入响应对象，下载时用；注意新版本 Spring Boot 用 jakarta 这个包名
+import jakarta.servlet.http.HttpServletResponse;
+// 导入 File 类，用来操作文件和文件夹
+import java.io.File;
+// 导入输入输出异常，文件读写出错时会用到
+import java.io.IOException;
+// 导入 List，用来接收多个文件
+import java.util.List;
+
+// @Controller：声明这是一个控制器类，Spring 启动时会自动发现它
+@Controller
+// 类定义开始
+public class FileController {
+
+    // @Value(&quot;${filePath}&quot;)：把配置文件里 filePath 的值自动填到下面的变量里
+    @Value(&quot;${filePath}&quot;)
+    // 一个字符串变量，保存上传目录路径，值为 E:/springboot_save_file/
+    private String filePath;
+
+    // ===== 方法 1：打开上传页 =====
+    // @GetMapping({&quot;/upload&quot;, &quot;&quot;})：映射 GET 请求，访问 /upload 或根路径时调用下面的方法
+    @GetMapping({&quot;/upload&quot;, &quot;&quot;})
+    // 方法名 goIndex，意思是&quot;去首页（上传页）&quot;
+    public String goIndex() {
+        // 返回页面名 upload，Thymeleaf 会去找 templates/upload.html 显示出来
+        return &quot;upload&quot;;
+    }
+
+    // ===== 方法 2：接收并保存上传文件 =====
+    // @PostMapping(&quot;/upload&quot;)：映射 POST /upload，表单点&quot;上传&quot;时提交到这里
+    @PostMapping(&quot;/upload&quot;)
+    // 方法开始；第一个参数 file 接收单个文件框，名字必须和页面 name=&quot;file&quot; 一致
+    public String uploadAndGoDownLoad(@RequestPart(&quot;file&quot;) MultipartFile file,
+    // 第二个参数 files 接收多个文件框，用 List 存；throws IOException 声明可能抛出的异常
+                                      @RequestPart(&quot;files&quot;) List&lt;MultipartFile&gt; files) throws IOException {
+        // 用配置的路径创建一个 File 对象，代表上传文件夹
+        File directoryFile = new File(filePath);
+        // 判断文件夹是否存在，! 是&quot;不&quot;的意思：如果不存在……
+        if (!directoryFile.exists()) {
+            // 那就创建文件夹，mkdirs 能一次创建多级目录
+            directoryFile.mkdirs();
+        }
+        // 判断单个文件框是否选了文件：不是空的才保存
+        if (!file.isEmpty()) {
+            // 调用 saveFile 方法，把单个文件存到磁盘
+            saveFile(file);
+        }
+        // 判断多个文件框里是否有文件
+        if (files.size() &gt; 0) {
+            // 增强 for 循环，逐个取出每个文件
+            for (MultipartFile multipartFile : files) {
+                // 同样判断是否为空文件
+                if (!multipartFile.isEmpty()) {
+                    // 逐个保存文件
+                    saveFile(multipartFile);
+                }
+            }
+        }
+        // 上传完成后重定向到 /goDownload，让浏览器跳转去下载页；用 redirect 可防止刷新时重复上传
+        return &quot;redirect:/goDownload&quot;;
+    }
+
+    // ===== 方法 3：列出文件，打开下载页 =====
+    // @GetMapping(&quot;/goDownload&quot;)：映射 GET /goDownload，访问它就调用下面的方法
+    @GetMapping(&quot;/goDownload&quot;)
+    // 方法带一个 Model 参数，用来往页面传数据
+    public String goDownload(Model model) {
+        // 创建 File 对象，指向上传文件夹
+        File file = new File(filePath);
+        // 判断文件夹是否存在
+        if (file.exists()) {
+            // 列出文件夹下所有文件的名字，存到字符串数组里
+            String[] list = file.list();
+            // 把文件列表放进 Model，名字叫 fileNames，页面就能取到并显示
+            model.addAttribute(&quot;fileNames&quot;, list);
+        }
+        // 返回页面名 download，去找 templates/download.html 显示
+        return &quot;download&quot;;
+    }
+
+    // ===== 方法 4：把文件写到磁盘 =====
+    // 定义保存方法，void 表示不返回内容，throws IOException 声明可能抛出的异常
+    public void saveFile(MultipartFile file) throws IOException {
+        // 取得文件在用户电脑上的原始文件名，比如 photo.jpg
+        String name = file.getOriginalFilename();
+        // 核心一行：把上传的文件写到&quot;目录 + 文件名&quot;这个位置，真正落盘
+        file.transferTo(new File(filePath + name));
+    }
+    // 注意：这里直接用原始文件名保存，同名文件后传的会覆盖先传的，这是课本写法
+
+    // ===== 方法 5：实现文件下载 =====
+    // @GetMapping(&quot;/download&quot;)：映射 GET /download，浏览器访问这个地址就触发下载
+    @GetMapping(&quot;/download&quot;)
+    // @ResponseBody：方法返回值直接作为响应内容输出，而不是当作页面名
+    @ResponseBody
+    // 方法开始；@RequestParam 接收地址栏里 fileName 参数，即要下载的文件名
+    public void downloadByHutool(@RequestParam(value = &quot;fileName&quot;) String fileName,
+    // 第二个参数是响应对象，用来把文件内容写给浏览器
+                                 HttpServletResponse response) {
+        // 设置编码为 UTF-8，防止中文文件名乱码
+        response.setCharacterEncoding(&quot;UTF-8&quot;);
+        // 核心一行：Hutool 把&quot;目录 + 文件名&quot;对应的文件写进响应，浏览器收到后开始下载
+        JakartaServletUtil.write(response, new File(filePath + fileName));
+    }
+    // 注意：教材用 javax.servlet 和 ServletUtil，本项目是 Spring Boot 3.x，
+    //       改成 jakarta.servlet 和 JakartaServletUtil，其余完全一样
+}</code></pre>
+<h2>upload.html</h2>
+<pre class="codeblock"><code>&lt;!-- 声明这是 HTML5 文档 --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;!-- 根标签，xmlns:th 声明使用 Thymeleaf 模板语法 --&gt;
+&lt;html xmlns:th=&quot;http://www.thymeleaf.org&quot;&gt;
+&lt;!-- 网页头部，课本里留空 --&gt;
+&lt;head&gt;&lt;/head&gt;
+&lt;!-- 网页主体开始 --&gt;
+&lt;body&gt;
+&lt;!-- 三级标题，显示&quot;文件上传页面&quot; --&gt;
+&lt;h3&gt;文件上传页面&lt;/h3&gt;
+&lt;!-- 表单：th:action 生成提交地址 /upload；method=&quot;post&quot; 必须用 post；
+     enctype 必须是 multipart/form-data，否则文件传不上去 --&gt;
+&lt;form th:action=&quot;@{/upload}&quot; method=&quot;post&quot; enctype=&quot;multipart/form-data&quot;&gt;
+&lt;!-- 单个文件选择框，name=&quot;file&quot; 对应控制器第一个参数；br 是换行 --&gt;
+选择单个文件&lt;input type=&quot;file&quot; name=&quot;file&quot;&gt;&lt;br&gt;&lt;br&gt;
+&lt;!-- 多个文件选择框，name=&quot;files&quot; 对应第二个参数；multiple 表示可同时选多个 --&gt;
+选择多个文件&lt;input type=&quot;file&quot; name=&quot;files&quot; multiple&gt;&lt;br&gt;&lt;br&gt;
+&lt;!-- 提交按钮，显示文字&quot;上传&quot; --&gt;
+&lt;input type=&quot;submit&quot; value=&quot;上传&quot;&gt;
+&lt;!-- 表单结束 --&gt;
+&lt;/form&gt;
+&lt;!-- 主体结束 --&gt;
+&lt;/body&gt;
+&lt;!-- 网页结束 --&gt;
+&lt;/html&gt;</code></pre>
+<h2>download.html</h2>
+<pre class="codeblock"><code>&lt;!-- 声明 HTML5 文档 --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;!-- 根标签，声明 Thymeleaf 命名空间 --&gt;
+&lt;html xmlns:th=&quot;http://www.thymeleaf.org&quot;&gt;
+&lt;!-- 网页头部开始 --&gt;
+&lt;head&gt;
+&lt;!-- JavaScript 脚本开始 --&gt;
+&lt;script&gt;
+&lt;!-- 定义一个函数，参数是文件名 --&gt;
+function downloadFileByOpen(fileName) {
+&lt;!-- 打开新窗口访问下载地址，把文件名拼到地址后面传给控制器 --&gt;
+window.open(&quot;http://localhost:8080/download?fileName=&quot; + fileName);
+}
+&lt;!-- 脚本结束 --&gt;
+&lt;/script&gt;
+&lt;!-- 头部结束 --&gt;
+&lt;/head&gt;
+&lt;!-- 主体开始 --&gt;
+&lt;body&gt;
+&lt;!-- 标题&quot;文件下载页面&quot; --&gt;
+&lt;h3&gt;文件下载页面&lt;/h3&gt;
+&lt;!-- 如果后台没传文件列表，就显示&quot;没有文件可下载&quot;，th:if 是条件判断 --&gt;
+&lt;div th:if=&quot;${fileNames} == null&quot;&gt;没有文件可下载&lt;/div&gt;
+&lt;!-- 无序列表开始 --&gt;
+&lt;ul&gt;
+&lt;!-- 循环语句：把 fileNames 里每个文件名生成一个列表项，显示&quot;文件名 下载&quot; --&gt;
+&lt;li th:each=&quot;fileName : ${fileNames}&quot; th:text=&quot;${fileName} + &#x27; 下载&#x27;&quot;
+&lt;!-- 给每一项绑定点击事件：点击时调用上面的函数，传入当前文件名 --&gt;
+th:onclick=&quot;downloadFileByOpen([[${fileName}]])&quot;&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;!-- 列表、主体、网页依次结束 --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<h2>pom.xml</h2>
+<pre class="codeblock"><code>&lt;!-- XML 声明：版本 1.0，编码 UTF-8 --&gt;
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!-- 根标签，声明 Maven 的命名空间和 schema --&gt;
+&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot; ...&gt;
+&lt;!-- 模型版本，固定写 4.0.0 --&gt;
+&lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+&lt;!-- 父项目：继承 Spring Boot 3.5.4 的版本管理，下面依赖不用写版本号 --&gt;
+&lt;parent&gt;
+&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+&lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+&lt;version&gt;3.5.4&lt;/version&gt;
+&lt;/parent&gt;
+&lt;!-- 组织标识，一般是公司或作者域名倒写 --&gt;
+&lt;groupId&gt;com.example&lt;/groupId&gt;
+&lt;!-- 项目标识，也是打包后 jar 文件的名字 --&gt;
+&lt;artifactId&gt;demo3&lt;/artifactId&gt;
+&lt;!-- 项目版本，SNAPSHOT 表示开发中的快照版本 --&gt;
+&lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
+&lt;!-- 项目名称和描述 --&gt;
+&lt;name&gt;demo3&lt;/name&gt;
+&lt;description&gt;demo3&lt;/description&gt;
+&lt;!-- 属性配置，这里把 Java 版本设为 17 --&gt;
+&lt;properties&gt;
+&lt;java.version&gt;17&lt;/java.version&gt;
+&lt;/properties&gt;
+&lt;!-- 依赖列表开始 --&gt;
+&lt;dependencies&gt;
+&lt;!-- 依赖一：Spring Web，提供控制器、请求映射等 Web 能力 --&gt;
+&lt;dependency&gt;
+&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+&lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+&lt;/dependency&gt;
+&lt;!-- 依赖二：Thymeleaf，让程序能渲染 HTML 模板页面 --&gt;
+&lt;dependency&gt;
+&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+&lt;artifactId&gt;spring-boot-starter-thymeleaf&lt;/artifactId&gt;
+&lt;/dependency&gt;
+&lt;!-- 依赖三：Hutool 工具库，提供文件下载的 JakartaServletUtil --&gt;
+&lt;dependency&gt;
+&lt;groupId&gt;cn.hutool&lt;/groupId&gt;
+&lt;artifactId&gt;hutool-extra&lt;/artifactId&gt;
+&lt;version&gt;5.8.8&lt;/version&gt;
+&lt;/dependency&gt;
+&lt;!-- 依赖四：测试库，scope 为 test，只在测试时生效 --&gt;
+&lt;dependency&gt;
+&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+&lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
+&lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
+&lt;/dependencies&gt;
+&lt;!-- 构建配置：加入 spring-boot-maven-plugin 插件，把项目打成可直接运行的 jar --&gt;
+&lt;build&gt;
+&lt;plugins&gt;
+&lt;plugin&gt;
+&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+&lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+&lt;/plugin&gt;
+&lt;/plugins&gt;
+&lt;/build&gt;
+&lt;/project&gt;</code></pre>
+</section>
+</body>
+</html>

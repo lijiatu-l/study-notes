@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 用户头像占位：米金底色与朱红人物轮廓。建议显示 64–96dp。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="#FFF3DF"
+        android:pathData="M48,2A46,46 0,1 1,48 94A46,46 0,1 1,48 2Z" />
+    <path
+        android:fillColor="@color/secondary"
+        android:pathData="M48,17A15,15 0,1 1,48 47A15,15 0,1 1,48 17Z" />
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M20,79C22,61 34,51 48,51C62,51 74,61 76,79C68,88 58,92 48,92C37,92 27,88 20,79Z" />
+    <path
+        android:fillColor="#FFF3DF"
+        android:pathData="M40,51L48,62L56,51C52,49 44,49 40,51Z" />
+</vector>

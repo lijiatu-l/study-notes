@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <script>
+            function downloadFileByOpen(fileName) {
+                window.open("http://localhost:8080/download?fileName=" + fileName);
+            }
+        </script>
+    </head>
+    <body>
+        <h3>文件下载页面</h3>
+        <div th:if="${fileNames} == null">没有文件可下载</div>
+        <ul>
+            <li th:each="fileName : ${fileNames}" th:text="${fileName} + ' 下载'"
+                  th:onclick="downloadFileByOpen([[${fileName}]])"></li>
+        </ul>
+    </body>
+</html>

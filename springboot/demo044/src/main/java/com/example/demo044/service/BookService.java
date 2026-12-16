@@ -29,5 +29,5 @@ public interface BookService {
     List<Book> getBookByIdAndName(String name, Integer id);
 
     // 更新书名
-    Book updateBookName(Long id, String bookName);
+    void updateBookName(Long id, String bookName);
 }

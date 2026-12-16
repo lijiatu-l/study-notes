@@ -1,6 +1,109 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:orientation="vertical">
 
+    <!-- 音频页标题 -->
+    <LinearLayout
+        android:id="@+id/title_area"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingTop="20dp"
+        android:paddingBottom="10dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="少年中国说"
+            android:textColor="#333333"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="张杰(Jason Zhang)"
+            android:textColor="#555555"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- 内容区：歌词 / 动画舞台 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ScrollView
+            android:id="@+id/lyrics_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="4dp"
+                android:text="少年智则国智\n少年富则国富\n少年强则国强\n少年独立则国独立\n少年自由则国自由\n红日初升 其道大光\n河出伏流 一泻汪洋\n潜龙腾渊 鳞爪飞扬\n乳虎啸谷 百兽震惶\n少年自有 少年狂\n身似山河 挺脊梁\n敢将日月 再丈量\n今朝唯我 少年郎\n问苍茫大地 谁主沉浮\n披荆斩棘 谁能挡\n世人笑我 我自强\n不负年少"
+                android:textColor="#555555"
+                android:textSize="12sp" />
+        </ScrollView>
+
+        <FrameLayout
+            android:id="@+id/stage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <!-- 补间动画的绿色方块 -->
+            <TextView
+                android:id="@+id/tv_green_box"
+                android:layout_width="150dp"
+                android:layout_height="100dp"
+                android:layout_gravity="center"
+                android:background="#00FF00"
+                android:gravity="center"
+                android:text="android11"
+                android:textColor="#000000"
+                android:textSize="18sp"
+                android:visibility="gone" />
+
+            <!-- 逐帧动画 -->
+            <ImageView
+                android:id="@+id/iv_frame"
+                android:layout_width="80dp"
+                android:layout_height="130dp"
+                android:layout_gravity="center"
+                android:contentDescription="逐帧动画"
+                android:src="@drawable/img01"
+                android:visibility="gone" />
+
+            <!-- 视频播放 -->
+            <VideoView
+                android:id="@+id/video_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:visibility="gone" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <!-- 蓝色圆形播放/暂停按钮（图标本身带颜色，不依赖 tint） -->
+    <ImageButton
+        android:id="@+id/btn_control"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="20dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="播放/暂停"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_play_blue"
+        android:visibility="gone" />
 </LinearLayout>

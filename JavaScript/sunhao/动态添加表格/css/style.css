@@ -1,0 +1,106 @@
+body {
+  width: 100%;
+  background-color: #daffff;
+}
+
+div#container {
+  width: 80%;
+  border-radius: 10px;
+  height: 650px;
+  margin: 10px auto;
+  padding-top: 10px;
+  background: url(../img/bg.png) no-repeat left center;
+  background-color: #ffffff;
+}
+
+div#container h1 {
+  text-align: center;
+  font-size: 36px;
+  color: #0398dd;
+}
+
+.style-table {
+  border-collapse: collapse;
+  margin: 40px auto;
+  font-size: 0.9em;
+  min-width: 400px;
+  box-shadow: 0 0 20px rgba((0, 0, 0, 0.15), green, blue, alpha);
+}
+
+.style-table thead tr {
+  background-color: #0398dd;
+  color: #ffffff;
+  text-align: left;
+}
+
+.style-table th,
+.style-table td {
+  padding: 12px 15px;
+  text-align: center;
+}
+
+.style-table tbody tr {
+  border-bottom: 1px solid #dddddd;
+}
+
+.style-table tbody tr:nth-of-type(even) {
+  background-color: #f3f3f3;
+}
+
+.style-table tbody tr:last-of-type {
+  border-bottom: 2px solid #0398dd;
+}
+
+.style-table tbody tr.active-row {
+  font-weight: bold;
+  color: #0398dd;
+}
+
+.modify {
+  width: 40px;
+  line-height: 25px;
+  height: 25px;
+  border: 1px solid #0398dd;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.add {
+  width: 400px;
+  margin: 10px auto;
+}
+
+.add h3 {
+  color: #0398dd;
+  font-size: 18px;
+}
+
+.add h6 {
+  color: #0398dd;
+  font-size: 14px;
+}
+
+.add input {
+  border: 1px solid #0398dd;
+  height: 22px;
+}
+.add input:focus {
+  outline: 0;
+  border: 1px solid #e75e1e;
+}
+.inputNum {
+  width: 80px;
+}
+
+.add button {
+  background-color: #0398dd;
+  color: #ffffff;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  width: 260px;
+  height: 35px;
+  text-align: center;
+  font-size: 16px;
+}

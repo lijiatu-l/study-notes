@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>文件上传页面</title>
-    <form th:action="@{/upload}" method="post" enctype="multipart/form-data">
-        选择单个文件<input type="file" name="file"><br><br>
-        选择多个文件<input type="file" name="files" multiple><br>
-        <input type="submit">上传</input>
-    </form>
-</head>
-<body>
-
-</body>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head></head>
+    <body>
+        <h3>文件上传页面</h3>
+        <form th:action="@{/upload}" method="post" enctype="multipart/form-data">
+            选择单个文件<input type="file" name="file"><br><br>
+            选择多个文件<input type="file" name="files" multiple><br><br>
+            <input type="submit" value="上传">
+        </form>
+    </body>
 </html>
+!

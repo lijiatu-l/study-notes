@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="docx-page-size" content="A4">
+<title>任务 4　文件上传与下载 · 知识点讲解</title>
+<style>
+:root {
+  --typography-fontFamily-heading: "Microsoft YaHei", "微软雅黑", sans-serif;
+  --typography-fontFamily-body: "SimSun", "宋体", serif;
+  --typography-fontFamily-mono: "Consolas", "Courier New", monospace;
+  --typography-fontSize-h1: 20pt;
+  --typography-fontSize-h2: 16pt;
+  --typography-fontSize-h3: 14pt;
+  --typography-fontSize-body: 12pt;
+  --typography-fontSize-small: 10.5pt;
+  --typography-lineHeight-body: 1.6;
+  --typography-lineHeight-heading: 1.35;
+  --typography-fontWeight-bold: 700;
+  --color-primary: #1565C0;
+  --color-text: #212121;
+  --color-muted: #616161;
+  --color-border: #E0E0E0;
+  --color-callout-bg: #EEF4FB;
+  --color-code-bg: #F4F5F7;
+  --fs-h1: var(--typography-fontSize-h1);
+  --fs-h2: var(--typography-fontSize-h2);
+  --fs-h3: var(--typography-fontSize-h3);
+  --fs-body: var(--typography-fontSize-body);
+  --fs-small: var(--typography-fontSize-small);
+  --ff-heading: var(--typography-fontFamily-heading);
+  --ff-body: var(--typography-fontFamily-body);
+  --ff-mono: var(--typography-fontFamily-mono);
+  --lh-body: var(--typography-lineHeight-body);
+  --lh-heading: var(--typography-lineHeight-heading);
+  --fw-bold: var(--typography-fontWeight-bold);
+  --fs-cover-title: 32pt;
+  --spacing-paragraph: 0.75em;
+  --spacing-section: 2.2em;
+  --spacing-block: 1.2em;
+  --page-content-width: var(--layout-contentWidth, 15.6cm);
+}
+@page { @bottom-center { content: counter(page); } }
+@page cover { @bottom-center { content: none; } }
+section[role="cover"] { page: cover; }
+body { max-width: var(--page-content-width); margin-left:auto; margin-right:auto;
+       font-family: var(--ff-body); font-size: var(--fs-body); color: var(--color-text); line-height: var(--lh-body); }
+.cover-wrap { padding-top: 5cm; }
+.cover-kicker { font-family: var(--ff-heading); font-size: var(--fs-h3); color: var(--color-primary);
+                text-align: center; font-weight: var(--fw-bold); }
+.cover-title { font-family: var(--ff-heading); font-size: var(--fs-cover-title); color: var(--color-text);
+               text-align: center; font-weight: var(--fw-bold); margin-top: 0.6em; line-height: var(--lh-heading); }
+.cover-subtitle { font-family: var(--ff-body); font-size: var(--fs-h2); color: var(--color-muted);
+                  text-align: center; margin-top: 0.5em; }
+.cover-meta { font-family: var(--ff-body); font-size: var(--fs-body); color: var(--color-muted);
+              text-align: center; margin-top: 3cm; line-height: 2; }
+.toc-title { font-family: var(--ff-heading); font-size: var(--fs-h1); color: var(--color-primary);
+             font-weight: var(--fw-bold); text-align: center; }
+.toc-list, .toc-list ol, .toc-list ul { list-style: none; }
+.toc-list { font-family: var(--ff-body); font-size: var(--fs-body); line-height: 2; }
+h2 { font-family: var(--ff-heading); font-size: var(--fs-h2); color: var(--color-primary);
+     font-weight: var(--fw-bold); line-height: var(--lh-heading); margin-top: var(--spacing-section);
+     margin-bottom: var(--spacing-block); }
+h3 { font-family: var(--ff-heading); font-size: var(--fs-h3); color: var(--color-text);
+     font-weight: var(--fw-bold); line-height: var(--lh-heading); margin-top: var(--spacing-block);
+     margin-bottom: var(--spacing-paragraph); }
+p { font-family: var(--ff-body); font-size: var(--fs-body); color: var(--color-text);
+    text-indent: 2em; text-align: justify; margin-top: var(--spacing-paragraph);
+    margin-bottom: var(--spacing-paragraph); }
+ul { font-family: var(--ff-body); font-size: var(--fs-body); color: var(--color-text);
+     line-height: var(--lh-body); margin-top: var(--spacing-paragraph); padding-left: 2em; }
+li { font-family: var(--ff-body); font-size: var(--fs-body); color: var(--color-text); margin-top: 0.35em; }
+.tip { border-left: 3px solid var(--color-primary); background: var(--color-callout-bg); padding: 8px 10px;
+       margin-top: var(--spacing-block); margin-bottom: var(--spacing-block); font-family: var(--ff-body);
+       font-size: var(--fs-body); color: var(--color-text); text-indent: 0; text-align: left; }
+table { border-collapse: collapse; width: 100%; margin-top: var(--spacing-block); margin-bottom: var(--spacing-block); }
+th { background: var(--color-primary); color: #FFFFFF; font-family: var(--ff-heading); font-size: var(--fs-body);
+     font-weight: var(--fw-bold); padding: 7px 9px; border: 1px solid var(--color-border); text-align: left; }
+td { font-family: var(--ff-body); font-size: var(--fs-body); color: var(--color-text); padding: 7px 9px;
+     border: 1px solid var(--color-border); vertical-align: top; }
+code { font-family: var(--ff-mono); font-size: var(--fs-small); color: var(--color-text); background: var(--color-code-bg); }
+</style>
+</head>
+<body>
+<section role="cover">
+  <div class="cover-wrap">
+    <p class="cover-kicker">模块五　Spring Boot 实现 Web 开发</p>
+    <p class="cover-title">文件上传与下载<br>知识点讲解</p>
+    <p class="cover-subtitle">任务 4 · 课堂讲解文档</p>
+    <p class="cover-meta">讲清原理与知识点，不逐行念代码<br>配套项目 demo05-4</p>
+  </div>
+</section>
+<section role="cover">
+  <nav class="doc-toc" aria-label="文档目录">
+    <p class="toc-title">目录</p>
+    <ol class="toc-list"><li>一、这个任务要解决什么问题</li><li>二、文件上传的核心知识点</li><li>三、文件下载的核心知识点</li><li>四、把整个流程串起来</li><li>五、关键注解一览</li><li>六、容易出错的地方</li><li>七、课堂小结</li></ol>
+  </nav>
+</section>
+<section role="body" data-page-restart="1">
+<p class="tip">&nbsp;&nbsp;模块五　Spring Boot 实现 Web 开发
+</p>
+<p>></p>
+<p class="tip">&nbsp;&nbsp;本文档讲解本任务涉及的知识点和原理，不逐行念代码，适合课堂理解概念、串讲流程。
+</p>
+<h2>一、这个任务要解决什么问题</h2>
+<p>在 Java Web 开发中，文件上传和下载是非常常见的功能。教材举的例子很贴近生活：考试系统注册时上传个人照片、下载合格证书，电子邮件添加和下载附件，办公系统里各种格式文件的上传下载。</p>
+<p>本任务最终要做出一个能跑的小项目：用户打开网页选择文件上传，文件被保存到服务器磁盘上；再打开另一个网页，能看到所有已上传的文件，点击就能下载下来。</p>
+<p>把目标拆开，其实就三件事：</p>
+<ul><li>做一个上传页面，支持单文件和多文件；</li><li>把文件保存到项目外面的一个文件夹；</li><li>做一个下载页面，列出文件并能下载。</li></ul>
+<h2>二、文件上传的核心知识点</h2>
+<h3>1. 上传表单的三要素</h3>
+<p>文件上传和普通表单提交不一样，HTML 表单必须同时满足三个条件，少了任何一个文件都传不上去：</p>
+<table><thead><tr><th>要素</th><th>写法</th><th>为什么必须有</th></tr></thead><tbody><tr><td>提交方式</td><td><code>method=&quot;post&quot;</code></td><td>get 方式只能传少量文本，传不了文件</td></tr><tr><td>编码类型</td><td><code>enctype=&quot;multipart/form-data&quot;</code></td><td>告诉浏览器按二进制方式把文件分包上传，这是文件上传的固定写法</td></tr><tr><td>文件输入框</td><td><code>&lt;input type=&quot;file&quot;&gt;</code></td><td>让用户从本机选择文件</td></tr></tbody></table>
+<p>教材特别强调：<code>enctype</code> 必须是 <code>multipart/form-data</code>。这是最容易漏、也最容易导致"点了上传但文件没上来"的一处。</p>
+<h3>2. 单文件和多文件</h3>
+<p>页面上两个文件选择框，靠 <code>name</code> 属性区分：</p>
+<ul><li><code>name=&quot;file&quot;</code>：单个文件框，不带 <code>multiple</code>，一次只能选一个；</li><li><code>name=&quot;files&quot;</code>：多个文件框，带 <code>multiple</code> 属性，可以一次选多个。</li></ul>
+<p><code>multiple</code> 是一个开关属性，写在标签里就生效。后端用两个参数分别接收：单个文件用一个 <code>MultipartFile</code>，多个文件用 <code>List&lt;MultipartFile&gt;</code>。</p>
+<p class="tip">&nbsp;&nbsp;讲课提示：前端 input 的 <code>name</code> 和后端 <code>@RequestPart</code> 括号里的名字必须完全一致。名字对不上，Spring 找不到对应参数，会直接报 400 错误。
+</p>
+<h3>3. 文件在 Java 里是什么</h3>
+<p>Spring 把上传上来的文件包装成 <code>MultipartFile</code> 对象。可以把它理解成"一个内存中的文件句柄"，常用三件事：</p>
+<ul><li><code>isEmpty()</code>：判断用户到底有没有选文件；</li><li><code>getOriginalFilename()</code>：拿到用户电脑上的原始文件名，比如 <code>photo.jpg</code>；</li><li><code>transferTo(File)</code>：把文件真正写到磁盘上。</li></ul>
+<h3>4. 文件存到哪里、怎么存</h3>
+<p>存储位置写在配置文件 <code>application.properties</code> 里：</p>
+<ul><li><code>filePath</code>：存放目录，教材设为 <code>E:/springboot_save_file/</code>。放在项目外面，这样重新部署项目时文件不会丢；</li><li><code>max-file-size</code>：单个文件最大 20MB；</li><li><code>max-request-size</code>：一次请求的文件总大小 100MB，多文件相加。</li></ul>
+<p>Java 代码通过 <code>@Value(&quot;${filePath}&quot;)</code> 这个注解把配置文件里的值读进变量。这是 Spring 常用的"配置外置"做法：改路径不用改代码，只改配置文件。</p>
+<p>保存前还有一步：先判断文件夹存不存在，不存在就调用 <code>mkdirs()</code> 创建。带 <code>s</code> 的 <code>mkdirs()</code> 能一次建好多级目录。所以哪怕你把文件夹手动删了，下次上传它又会自动建出来。</p>
+<p class="tip">&nbsp;&nbsp;一个要讲清楚的点：教材的 <code>saveFile</code> 直接用原始文件名保存（<code>filePath + name</code>）。这意味着两个人上传同名文件，后传的会把先传的覆盖掉。这是课本的简化写法，课堂上可以作为"如果要改进该怎么办"的讨论点。
+</p>
+<h2>三、文件下载的核心知识点</h2>
+<h3>1. 下载页的文件列表从哪来</h3>
+<p>下载页本身不存数据。每次打开 <code>/goDownload</code>，控制器就去读一遍上传文件夹，用 <code>file.list()</code> 拿到文件名数组，再通过 <code>Model</code> 传给页面。页面用 <code>th:each</code> 循环，把每个文件名渲染成一行。</p>
+<p>所以"删除下载页里的文件"本质是删磁盘文件夹里的文件——刷新页面后列表自然会更新。</p>
+<h3>2. 点击下载是怎么触发的</h3>
+<p>页面上的每一行绑定一个点击事件，调用一个 JavaScript 函数，打开 <code>/download?fileName=xxx</code> 这样的地址，把要下载的文件名拼在地址后面传给后端。后端用 <code>@RequestParam(&quot;fileName&quot;)</code> 接收这个参数。</p>
+<p>这里体现了一个通用思路：<strong>前端通过 URL 参数向后端传值，后端用 <code>@RequestParam</code> 接收</strong>。</p>
+<h3>3. Hutool 让下载变得简单</h3>
+<p>下载的本质是"把服务器上的文件内容写到浏览器响应里"。如果手写，要处理输入输出流、缓冲区、响应头等一堆细节。教材引入国产工具库 Hutool，用它的 <code>JakartaServletUtil.write(响应, 文件)</code> 一行就把文件写进响应，非常简洁。这就是使用成熟工具库的价值——把复杂操作封装成一行。</p>
+<p>配合使用的还有两个知识点：</p>
+<ul><li><code>@ResponseBody</code>：告诉 Spring 这个方法的返回值直接作为响应内容，而不是当作页面名去跳转；</li><li><code>response.setCharacterEncoding(&quot;UTF-8&quot;)</code>：设置编码，避免中文文件名乱码。</li></ul>
+<p class="tip">&nbsp;&nbsp;版本适配：教材基于 Spring Boot 2.x，导入的是 <code>javax.servlet</code>，工具类叫 <code>ServletUtil</code>。本项目用 Spring Boot 3.5.4，包换成 <code>jakarta.servlet</code>，工具类换成 <code>JakartaServletUtil</code>。这是版本升级带来的包名变化，讲课时点一下，避免同学照抄教材时编译报错。
+</p>
+<h2>四、把整个流程串起来</h2>
+<p>一次完整的上传下载，请求是这样流转的：</p>
+<table><thead><tr><th>步骤</th><th>浏览器访问</th><th>后端做什么</th><th>结果</th></tr></thead><tbody><tr><td>1</td><td>GET /upload</td><td>返回上传页面</td><td>看到上传页</td></tr><tr><td>2</td><td>POST /upload（带文件）</td><td>建文件夹、保存文件</td><td>文件落到磁盘</td></tr><tr><td>3</td><td>自动跳转 /goDownload</td><td>读文件夹、传列表给页面</td><td>看到下载页</td></tr><tr><td>4</td><td>GET /download?fileName=xxx</td><td>Hutool 写文件到响应</td><td>浏览器下载</td></tr></tbody></table>
+<p>其中第 2 步结束后用的是 <code>redirect:/goDownload</code>（重定向），而不是直接返回页面。重定向会让浏览器重新发一个 GET 请求，好处是用户刷新下载页时不会重复提交上传表单。这是一个很实用的 Web 开发技巧。</p>
+<h2>五、关键注解一览</h2>
+<p>本任务用到的 Spring 注解，集中起来便于理解记忆：</p>
+<table><thead><tr><th>注解</th><th>作用</th></tr></thead><tbody><tr><td><code>@SpringBootApplication</code></td><td>标记主程序，自动扫描组件、启动配置</td></tr><tr><td><code>@Controller</code></td><td>标记这是一个控制器类</td></tr><tr><td><code>@GetMapping</code></td><td>处理 GET 请求，括号里是访问地址</td></tr><tr><td><code>@PostMapping</code></td><td>处理 POST 请求</td></tr><tr><td><code>@RequestPart</code></td><td>接收上传的文件（multipart 请求）</td></tr><tr><td><code>@RequestParam</code></td><td>接收 URL 里的普通参数</td></tr><tr><td><code>@ResponseBody</code></td><td>返回值直接作为响应内容，不跳转页面</td></tr><tr><td><code>@Value</code></td><td>读取配置文件中的值</td></tr></tbody></table>
+<p>可以先记"干什么"，用到时再记"怎么写"，不必一次背全。</p>
+<h2>六、容易出错的地方</h2>
+<p>把课堂上同学最可能踩的坑集中列出来，讲课时可以提前提醒：</p>
+<ul><li>表单忘了写 <code>enctype=&quot;multipart/form-data&quot;</code>，文件传不上去；</li><li>前端 input 的 <code>name</code> 和后端参数名不一致，报 400；</li><li>两个文件框只选了一个就提交，课本写法会报 <code>Required part is not present</code>——照课本演示时两个框都选上即可；</li><li>访问地址大小写写错，比如把 <code>/goDownload</code> 写成 <code>/godownload</code>，会 404；</li><li>照教材抄 <code>javax.servlet</code>，在 Spring Boot 3 上编译不过，要改成 <code>jakarta.servlet</code>；</li><li>下载不存在的文件，课本写法会报 500，因为代码没判断文件是否存在。</li></ul>
+<p>这些问题有的是课本代码的简化导致的，有的是版本差异导致的，理解原因比死记结论更重要。</p>
+<h2>七、课堂小结</h2>
+<p>本任务的核心其实就三句话：</p>
+<p>1. <strong>上传</strong>靠带 <code>enctype=&quot;multipart/form-data&quot;</code> 的 post 表单，后端用 <code>MultipartFile</code> 接收、<code>transferTo</code> 落盘；</p>
+<p>2. <strong>列文件</strong>靠读文件夹 + <code>Model</code> 传值 + <code>th:each</code> 渲染；</p>
+<p>3. <strong>下载</strong>靠 URL 参数传文件名 + Hutool 一行写进响应。</p>
+<p>这些知识点组合起来，就是绝大多数 Web 应用处理文件的基础。掌握了它们，再去看框架文档或更复杂的文件服务，就能看懂背后的逻辑了。</p>
+</section>
+</body>
+</html>

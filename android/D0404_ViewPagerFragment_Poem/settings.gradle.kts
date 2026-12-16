@@ -23,3 +23,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "D0404_ViewPager+Fragment_Poem"
+include(":app")

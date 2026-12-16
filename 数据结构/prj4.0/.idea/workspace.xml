@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="a39416a2-3143-4ed4-b27a-ea6225c74e9c" name="更改" comment="">
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/.idea/AndroidProjectSystem.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/.idea/compiler.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/.idea/deploymentTargetSelector.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/.idea/gradle.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/.idea/runConfigurations.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/build.gradle.kts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/androidTest/java/com/example/d0402_tablayout/ExampleInstrumentedTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/AndroidManifest.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/java/com/example/d0402_tablayout/MainActivity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/java/com/example/d0402_tablayout/MyPagerAdapter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/java/com/example/d0402_tablayout/PoemFragment.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/keepRules/rules.keep" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/drawable/feng.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/drawable/ic_launcher_background.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/drawable/ic_launcher_foreground.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/drawable/song.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/drawable/ya.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/layout/activity_main.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/layout/fragment_poem.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/mipmap-anydpi/ic_launcher.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/mipmap-anydpi/ic_launcher_round.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/mipmap-hdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/mipmap-mdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/mipmap-xhdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/values-night/themes.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/values/colors.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/values/strings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/values/themes.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/xml/backup_rules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/main/res/xml/data_extraction_rules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/app/src/test/java/com/example/d0402_tablayout/ExampleUnitTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/build.gradle.kts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/gradle.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/gradle/libs.versions.toml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/gradle/wrapper/gradle-wrapper.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/gradlew" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/gradlew.bat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0402_TabLayout/settings.gradle.kts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/.idea/deviceManager.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/build.gradle.kts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/androidTest/java/com/example/d0404_viewpagerfragment_poem/ExampleInstrumentedTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/AndroidManifest.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/java/com/example/d0404_viewpagerfragment_poem/MainActivity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/java/com/example/d0404_viewpagerfragment_poem/MyPagerAdapter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/java/com/example/d0404_viewpagerfragment_poem/PoemFragment.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/keepRules/rules.keep" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/drawable/ic_launcher_background.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/drawable/ic_launcher_foreground.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/layout/activity_main.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/layout/fragment_poem.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/mipmap-anydpi/ic_launcher.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/mipmap-anydpi/ic_launcher_round.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/mipmap-hdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/mipmap-mdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/mipmap-xhdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/values-night/themes.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/values/colors.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/values/strings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/values/themes.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/xml/backup_rules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/main/res/xml/data_extraction_rules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/app/src/test/java/com/example/d0404_viewpagerfragment_poem/ExampleUnitTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/build.gradle.kts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/gradle.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/gradle/libs.versions.toml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/gradle/wrapper/gradle-wrapper.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/gradlew" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/gradlew.bat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0404_ViewPagerFragment_Poem/settings.gradle.kts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/build.gradle.kts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/androidTest/java/com/example/d0405_banner2_poem2_newbook/ExampleInstrumentedTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/AndroidManifest.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/java/com/example/d0405_banner2_poem2_newbook/MainActivity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/java/com/example/d0405_banner2_poem2_newbook/MainAdapter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/java/com/example/d0405_banner2_poem2_newbook/Poem.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/keepRules/rules.keep" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/drawable/ic_launcher_background.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/drawable/ic_launcher_foreground.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/layout/activity_main.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/layout/item_banner.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/layout/item_imager.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/layout/item_poem.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/mipmap-anydpi/ic_launcher.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/mipmap-anydpi/ic_launcher_round.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/mipmap-hdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/mipmap-mdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/mipmap-xhdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/values-night/themes.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/values/colors.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/values/strings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/values/themes.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/xml/backup_rules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/app/src/main/res/xml/data_extraction_rules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/build.gradle.kts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/gradle.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/gradle/libs.versions.toml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/gradle/wrapper/gradle-wrapper.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/gradlew" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/gradlew.bat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0405_Banner2_Poem2_NewBook/settings.gradle.kts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0408_DrawerLayout2_NavigaitonView/app/src/main/java/com/example/d0408_drawerlayout2_navigaitonview/MainActivity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0408_DrawerLayout2_NavigaitonView/app/src/main/java/com/example/d0408_drawerlayout2_navigaitonview/PoemFragment.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0408_DrawerLayout2_NavigaitonView/app/src/main/res/drawable/feng.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0408_DrawerLayout2_NavigaitonView/app/src/main/res/drawable/ic_menu.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0408_DrawerLayout2_NavigaitonView/app/src/main/res/drawable/ic_song.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0408_DrawerLayout2_NavigaitonView/app/src/main/res/drawable/song.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0408_DrawerLayout2_NavigaitonView/app/src/main/res/drawable/ya.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0408_DrawerLayout2_NavigaitonView/app/src/main/res/layout/activity_main.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0408_DrawerLayout2_NavigaitonView/app/src/main/res/layout/fragment_poem.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0408_DrawerLayout2_NavigaitonView/app/src/main/res/layout/nav_header.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0408_DrawerLayout2_NavigaitonView/app/src/main/res/menu/bottom_nav_menu.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0408_DrawerLayout2_NavigaitonView/app/src/main/res/menu/drawer_menu.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/build.gradle.kts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/androidTest/java/com/example/d0501_shardpreferences/ExampleInstrumentedTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/AndroidManifest.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/java/com/example/d0501_shardpreferences/MainActivity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/keepRules/rules.keep" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/drawable/ic_launcher_background.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/drawable/ic_launcher_foreground.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/layout/activity_main.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/mipmap-anydpi/ic_launcher.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/mipmap-anydpi/ic_launcher_round.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/mipmap-hdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/mipmap-mdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/mipmap-xhdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/values-night/themes.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/values/colors.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/values/strings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/values/themes.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/xml/backup_rules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/main/res/xml/data_extraction_rules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/app/src/test/java/com/example/d0501_shardpreferences/ExampleUnitTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/build.gradle.kts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/gradle.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/gradle/libs.versions.toml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/gradle/wrapper/gradle-wrapper.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/gradlew" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/gradlew.bat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../android/D0501_ShardPreferences/settings.gradle.kts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../springboot/demo05-1/src/main/java/com/example/demo051/controller/BookController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../springboot/demo05-1/src/main/java/com/example/demo051/controller/HelloWebController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../springboot/demo05-1/src/main/java/domain/Book.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../../springboot/demo05-1/src/main/resources/templates/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/2-7.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/images/01.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/images/02.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/images/03.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/images/04.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/images/05.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/images/js.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/images/pic1.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/images/pic2.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/images/pic3.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/images/pic4.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/images/pic5.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/images/pic51.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/images/spirte.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/images/京东.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh1.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh10.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh11.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh11/css/jd.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh11/index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh11/jd-index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh11/js/jd.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh11/京东.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh12/favicon.ico" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh12/sh12.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh13.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh2.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh3.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh4.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh5.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh6.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh7.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh8.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/sh9.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/test1.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/images/1.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/images/122C164BF4049DFB20FD036C85B9A2AE.jpeg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/images/2.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/images/3.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/images/4.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/images/475D934548864D241B297035CF9AB747.jpeg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/images/4CC3C78BE61F6307648A79BD81F54459.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/images/529BD2A19D26A33AF0AAEA6AB1284A5A.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/images/5B66BFD441B6BD785BB6184C19E4C4AE.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/images/63B4E40DD9B49776F59A9099F2048753.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/images/67AD5152BE03CD87938E7D6BED82FB15.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/images/A0AD35122E5FD0039B4CA54F3965FA71.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/images/C54C6DA4DC52D4FEF8BA1F754DABCB54.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/images/icon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/news.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/yiqingxinwen/news.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/弹出窗口特效/js/openPage.js" beforeDir="false" afterPath="$PROJECT_DIR$/../../JavaScript/sunhao/弹出窗口特效/js/openPage.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../JavaScript/sunhao/弹出窗口特效/js/school.js" beforeDir="false" afterPath="$PROJECT_DIR$/../../JavaScript/sunhao/弹出窗口特效/js/school.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../android/D0402_Fragment2_FourSeason.zip" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../android/D0402_Fragment2_FourSeason/.idea/deploymentTargetSelector.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../android/D0402_Fragment2_FourSeason/.idea/deploymentTargetSelector.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../android/D0402_Fragment2_FourSeason/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../android/D0402_Fragment2_FourSeason/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../android/D0403_ViewPager_2_LinearLayout.zip" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../android/D0403_ViewPager_2_LinearLayout/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../android/D0403_ViewPager_2_LinearLayout/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../springboot/MyBatis.zip" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../springboot/demo/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../../springboot/demo/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../springboot/demo04-4/.gitattributes" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../springboot/demo04-4/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../springboot/demo04-4/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../springboot/demo04-4/mvnw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../springboot/demo04-4/mvnw.cmd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../springboot/demo04-4/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../springboot/demo04-4/src/main/java/com/example/demo044/Demo044Application.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../springboot/demo04-4/src/main/resources/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../springboot/demo04-4/src/test/java/com/example/demo044/Demo044ApplicationTests.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../springboot/demo044/src/main/java/com/example/demo044/controller/BookController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../springboot/demo044/src/main/java/com/example/demo044/controller/BookController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../springboot/demo044/src/main/java/com/example/demo044/mapper/BookMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../springboot/demo044/src/main/java/com/example/demo044/mapper/BookMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../springboot/demo044/src/main/java/com/example/demo044/service/BookService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../springboot/demo044/src/main/java/com/example/demo044/service/BookService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../springboot/demo044/src/main/java/com/example/demo044/service/impl/BookServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../springboot/demo044/src/main/java/com/example/demo044/service/impl/BookServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.workbuddy/memory/2026-11-07.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/SString.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/SString.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/SStringTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/StaicString.java" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;lijiatu-l&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;git@github.com:lijiatu-l/study-notes.git&quot;,
+    &quot;accountId&quot;: &quot;dcaff295-97a7-4e30-96b7-f32049040f5e&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MEQwUL78B1Dd89QiS8US98WnUl" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "E:/develop/study/数据结构/prj4.0",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "模块",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "editor.preferences.fonts.default",
+    "应用程序.TestLinkString.executor": "Run",
+    "应用程序.TestStaticString.executor": "Run"
+  }
+}]]></component>
+  <component name="RunManager" selected="应用程序.TestLinkString">
+    <configuration name="TestLinkString" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="TestLinkString" />
+      <module name="prj4.0" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TestStaticString" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="TestStaticString" />
+      <module name="prj4.0" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="应用程序.TestStaticString" />
+        <item itemvalue="应用程序.TestLinkString" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-IU-263.8311.190" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="a39416a2-3143-4ed4-b27a-ea6225c74e9c" name="更改" comment="" />
+      <created>1794913485734</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794913485734</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

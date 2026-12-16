@@ -18,4 +18,10 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
-        ma
+        mavenCentral()
+    }
+}
+
+rootProject.name = "D0405_Banner2_Poem2_NewBook"
+include(":app")
+ 

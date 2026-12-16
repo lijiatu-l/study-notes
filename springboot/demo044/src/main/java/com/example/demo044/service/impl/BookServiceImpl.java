@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional; // 新增导包
 
 import java.util.List;
 
@@ -52,7 +53,8 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public Book updateBookName(Long id, String bookName) {
-        return bookMapper.updateBookName(id, bookName);
+    @Transactional // 新增事务注解
+    public void updateBookName(Long id, String bookName) { // 返回值改为 void
+        bookMapper.updateBookName(id, bookName);
     }
 }

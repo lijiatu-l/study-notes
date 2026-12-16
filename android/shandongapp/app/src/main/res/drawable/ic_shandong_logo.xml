@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 山东 APP 标志：朱红圆印中包含泰山、朝阳与海潮。建议显示 88–112dp。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFF7EA"
+        android:pathData="M54,3A51,51 0,1 1,54 105A51,51 0,1 1,54 3Z" />
+    <path
+        android:fillColor="@color/secondary"
+        android:pathData="M75,18A10,10 0,1 1,75 38A10,10 0,1 1,75 18Z" />
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M10,70L33,35L46,53L60,24L98,70Z" />
+    <path
+        android:fillColor="@color/primary_dark"
+        android:pathData="M31,70L59,39L95,70Z" />
+    <path
+        android:fillColor="@color/ocean"
+        android:pathData="M9,72C22,64 32,81 45,73C58,65 69,80 81,73C90,68 96,69 100,72L97,88C87,96 72,101 54,101C34,101 18,90 9,72Z" />
+    <path
+        android:fillColor="#FFF7EA"
+        android:pathData="M18,81C29,75 37,88 49,81C60,75 70,88 83,80L88,84C73,94 61,80 50,87C38,94 29,82 21,87Z" />
+</vector>

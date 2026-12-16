@@ -1,6 +1,7 @@
 package com.example.demo044.mapper;
 
 import com.example.demo044.domain.Book;
+import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -32,6 +33,7 @@ public interface BookMapper extends JpaRepository<Book, Integer> {
 
     // 修改操作，必须加上 @Modifying 和事务 (事务通常在 Service 层加，这里书上没写 Service 层的注解，可以保留原样)
     @Modifying
+    @Transactional // 增删改操作需要加事务注解，或者在 Service 方法上加
     @Query("update Book b set b.name = :name where b.id = :id")
-    Book updateBookName(@Param("id") Long id, @Param("name") String bookName);
+    void updateBookName(@Param("id") Long id, @Param("name") String bookName);
 }

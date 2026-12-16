@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@+id/drawer_group_account" android:checkableBehavior="none">
+        <item android:id="@+id/drawer_login" android:icon="@drawable/ic_login" android:title="@string/login" />
+        <item android:id="@+id/drawer_register" android:icon="@drawable/ic_register" android:title="@string/register" />
+    </group>
+    <group android:id="@+id/drawer_group_features" android:checkableBehavior="none">
+        <item android:id="@+id/drawer_search" android:icon="@drawable/ic_search" android:title="@string/search_title" />
+        <item android:id="@+id/drawer_favorites" android:icon="@drawable/ic_favorite_border" android:title="@string/my_favorites" />
+        <item android:id="@+id/drawer_video" android:icon="@drawable/ic_video" android:title="@string/video_title" />
+        <item android:id="@+id/drawer_settings" android:icon="@drawable/ic_settings" android:title="@string/settings" />
+        <item android:id="@+id/drawer_about" android:icon="@drawable/ic_info" android:title="@string/about" />
+    </group>
+</menu>

@@ -1,24 +1,28 @@
 package com.example.d0800_multimedia;
 
+import android.content.Intent;
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
+        findViewById(R.id.btn_audio).setOnClickListener(v -> jumpTo("audio"));
+        findViewById(R.id.btn_video).setOnClickListener(v -> jumpTo("video"));
+        findViewById(R.id.btn_frame).setOnClickListener(v -> jumpTo("frame"));
+        findViewById(R.id.btn_translate).setOnClickListener(v -> jumpTo("translate"));
+        findViewById(R.id.btn_scale).setOnClickListener(v -> jumpTo("scale"));
+        findViewById(R.id.btn_rotate).setOnClickListener(v -> jumpTo("rotate"));
+        findViewById(R.id.btn_alpha).setOnClickListener(v -> jumpTo("alpha"));
+        findViewById(R.id.btn_combine).setOnClickListener(v -> jumpTo("combine"));
+    }
+
+    private void jumpTo(String type) {
+        Intent intent = new Intent(this, DetailActivity.class);
+        intent.putExtra("MEDIA_TYPE", type);
+        startActivity(intent);
     }
 }

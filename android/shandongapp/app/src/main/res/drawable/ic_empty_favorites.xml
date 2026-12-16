@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 收藏空状态：米金圆形中的空心爱心与山海。建议显示 96–120dp。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="120dp" android:height="120dp" android:viewportWidth="120" android:viewportHeight="120">
+    <path android:fillColor="#F0E5D8" android:pathData="M60,2A58,58 0,1 1,60 118A58,58 0,1 1,60 2Z" />
+    <path android:fillColor="#D5C5B2" android:pathData="M10,91L38,60L57,80L76,49L110,91Z" />
+    <path android:fillColor="#A9C7BD" android:pathData="M8,92C29,82 43,102 63,92C82,82 96,98 112,89V112H8Z" />
+    <path android:fillColor="@color/primary" android:pathData="M60,78L54,73C38,62 28,54 28,42C28,33 35,27 44,27C50,27 56,30 60,35C64,30 70,27 76,27C85,27 92,33 92,42C92,54 82,62 66,73ZM60,68L63,66C77,56 85,50 85,42C85,37 81,33 76,33C71,33 67,36 64,41H56C53,36 49,33 44,33C39,33 35,37 35,42C35,50 43,56 57,66Z" />
+</vector>

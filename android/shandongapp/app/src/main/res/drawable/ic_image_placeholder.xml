@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 通用图片兜底：山海轮廓。建议按比例裁切显示。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="180dp" android:viewportWidth="320" android:viewportHeight="180">
+    <path android:fillColor="#E6DED2" android:pathData="M0,0H320V180H0Z" />
+    <path android:fillColor="#9EAA9E" android:pathData="M0,142L82,53L131,112L184,37L277,142Z" />
+    <path android:fillColor="@color/ocean" android:pathData="M0,137C57,118 92,158 149,137C207,116 253,155 320,132V180H0Z" />
+</vector>

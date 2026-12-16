@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>图书信息展示</title>
+</head>
+<body>
+
+<!-- ================== 基础取值测试 ================== -->
+<h2>简单类型</h2>
+<p th:text="'价格是：' + ${price}"></p>
+
+<h2>字符串类型</h2>
+<p th:text="'书名是：' + ${name}"></p>
+
+<!-- 3. 通过 th:text 获取 JavaBean（全部使用安全导航运算符 ?.） -->
+<h2>th:text 方式，获取 JavaBean</h2>
+<p th:text="'图书编号：' + ${book?.id}"></p>
+<p th:text="'图书名称：' + ${book?.name}"></p>
+<p th:text="'图书作者：' + ${book?.author}"></p>
+<p th:text="'图书价格：' + ${book?.price}"></p>
+
+<!-- 4. 通过 th:object 和 * 获取 JavaBean -->
+<h2>th:object 和 * 方式，获取 JavaBean</h2>
+<div th:object="${book}">
+    <p th:text="'图书编号：' + *{id}"></p>
+    <p th:text="'图书名称：' + *{name}"></p>
+    <p th:text="'图书作者：' + *{author}"></p>
+    <p th:text="'图书价格：' + *{price}"></p>
+</div>
+
+<!-- ================== 流程控制测试 ================== -->
+<h2>th:each / th:if / th:switch</h2>
+<table style="width: 600px; text-align: center;" cellspacing="0" border="1">
+    <caption>图书信息</caption>
+    <thead>
+    <tr>
+        <th>图书编号</th>
+        <th>图书名称</th>
+        <th>图书作者</th>
+        <th>图书价格</th>
+        <th>是否推荐(if判断)</th>
+        <th>价格评价(switch)</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="b: ${books}">
+        <td th:text="${b.id}"></td>
+        <td th:text="${b.name}"></td>
+        <td th:text="${b.author}"></td>
+        <td th:text="${b.price}"></td>
+
+        <td>
+            <span th:if="${b.price <= 60}">是</span>
+            <span th:if="${b.price > 60}">否</span>
+        </td>
+
+        <td th:switch="${b.price}">
+            <label th:case="66">推荐购买</label>
+            <label th:case="77">价格合理</label>
+            <label th:case="*" style="color: red">价格不合理</label>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

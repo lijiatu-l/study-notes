@@ -9,5 +9,9 @@
 </head>
 <body>
 <h3>文件下载页面</h3>
+<div th:if="${not empty fileName}>==null">没有文件可下载</div>
+<ul>
+    <li th:each="file : ${fileList}" th:text="${file}"></li>
+</ul>
 </body>
 </html>
